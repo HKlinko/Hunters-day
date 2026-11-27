@@ -204,7 +204,7 @@ function P(h,text){return {h:h,p:text}}
 var CATS={work:'Work',pb:'Pickleball',food:'Food',body:'Body',content:'Content'};
 
 /* Food */
-var BREAKFAST=[L('Two frozen sausage, egg and cheese sandwiches','microwaved'),L('Greek yogurt cups and a ready-to-drink protein shake','no cooking'),L('Protein shake, peeled hard-boiled eggs, a banana','no cooking'),L('Eggs scrambled in a mug, with toast','90 seconds in the microwave'),L('On the road: Starbucks Spinach, Feta and Egg White Wrap','290 cal, 20 g protein')];
+var BREAKFAST=[L('Oikos Triple Zero cup with a half scoop of mass gainer and 2 tbsp peanut butter','about 600 cal, 35 g protein','','Your pick. Based on a half scoop of about 84 g; weigh it once to confirm.'),L('Two frozen sausage, egg and cheese sandwiches','microwaved'),L('Greek yogurt cups and a ready-to-drink protein shake','no cooking'),L('Protein shake, peeled hard-boiled eggs, a banana','no cooking'),L('Eggs scrambled in a mug, with toast','90 seconds in the microwave'),L('On the road: Starbucks Spinach, Feta and Egg White Wrap','290 cal, 20 g protein')];
 var DRIVETHRU=[L('Chipotle steak burrito bowl','675 cal, 46 g protein'),L("Arby's Double Roast Beef",'510 cal, 38 g'),L("Arby's Classic Roast Beef",'360 cal, 23 g'),L("Wendy's Large Chili with a Dave's Single, no cheese",'850 cal, 47 g together'),L('Subway Oven Roasted Turkey, footlong','540 cal, 42 g'),L('Two McDoubles','44 g')];
 var COOLER=[L('Two Wild Planet tuna salad kits','16 to 21 g each, eaten from the container'),L('Protein shake and two Greek yogurt cups'),L('Deli turkey or roast beef sub, bought ready-made'),L('Add-ons: beef jerky, string cheese, fruit')];
 var FACTOR=[L('Sesame Teriyaki Filet Mignon','610 cal, 43 g'),L('Garlic-Parmesan Cream Shredded Beef','550 cal, 41 g'),L('Classic Pork Tenderloin and White Cheddar Mac','550 cal, 41 g'),L('Tex-Mex Beef Bowl','530 cal, 34 g'),L('Jamaican Jerk Salmon and Shrimp','680 cal, 43 g')];
@@ -338,7 +338,7 @@ function refsFor(tab,d){
   function card(title,sub,sec,today){out.push({title:title,sub:sub,sec:sec,today:!!today})}
   if(tab==='nutrition'){
     card('Daily targets and rules','Protein, spacing, and what is off the menu',[S('Targets',[L('Protein: about 115 to 163 g a day'),L('20 to 40 g per meal, every 3 to 4 hours'),L('The daily total matters more than a tight window around training')]),S('Rules',[L('No chicken'),L('No microwave at work'),L('No meal prep: anything beyond opening a package is bought ready-made')]),S('Daily shape',[L('7:45 am','breakfast at home'),L('Noon','lunch from a drive-thru or a cooler bag'),L('3:00 to 4:00 pm','snack after the gym, or before play on Tue and Thu'),L('After evening play','ready-made dinner'),L('Before bed','cottage cheese or Greek yogurt if the day is short')])]);
-    card('Breakfast','5 options, under 5 minutes each',[S('Options',BREAKFAST),P('Target','20 to 40 g of protein.')]);
+    card('Breakfast','6 options, under 5 minutes each',[S('Options',BREAKFAST),P('Target','20 to 40 g of protein.')]);
     card('Lunch: drive-thru','6 orders on the way home',[S('Orders',DRIVETHRU),P('Note',"Numbers come from dietitian roundups. Confirm them in each chain's app.")]);
     card('Lunch and snack: cooler bag','No heat needed',[S('Options',COOLER)]);
     card('Dinner','Factor meals, frozen bowls, or a drive-thru order',DINNER_SEC);
@@ -388,11 +388,11 @@ function buildDay(d){
   var n=ym(d);
 
   add({id:'up',s:T(7,40),title:'Up',cat:'body',note:wk?'Same time every day.':'Same time on days off.',dl:'Sleep window',sec:[P('Sleep window','Lights out at 10:40 pm, up at 7:40 am. That is a 9-hour window.'),P('Days off','Keep the same wake time. Sleep to 8:40 or 9:40 only as catch-up after short weeknights.')]});
-  add({id:'bfast',s:T(7,45),title:'Breakfast',cat:'food',note:'20 to 40 g of protein, under 5 minutes.',dl:'5 options',sec:[S('Options',BREAKFAST),P('Target','20 to 40 g of protein here. Across the day: about 115 to 163 g, in servings every 3 to 4 hours.')]});
+  add({id:'bfast',s:T(7,45),title:'Breakfast',cat:'food',note:'20 to 40 g of protein, under 5 minutes.',dl:'6 options',sec:[S('Options',BREAKFAST),P('Target','20 to 40 g of protein here. Across the day: about 115 to 163 g, in servings every 3 to 4 hours.')]});
 
   if(wk){
     var end=w===2?T(12,30):w===4?T(11,30):T(12,0);
-    add({id:'drive1',s:T(8,0),e:T(9,0),title:'Drive to The Reserve',cat:'work',dl:'Details',sec:[P('Plan','One hour. Leave by 8:00 for a 9:00 start.'),S('If you skipped breakfast',[BREAKFAST[4]])]});
+    add({id:'drive1',s:T(8,0),e:T(9,0),title:'Drive to The Reserve',cat:'work',dl:'Details',sec:[P('Plan','One hour. Leave by 8:00 for a 9:00 start.'),S('If you skipped breakfast',[BREAKFAST[5]])]});
     var csec=[P('Hours',clock(T(9,0))+' to '+clock(end)+'.'),S('On court',[L('Keep fluid loss under 2% of body weight; sodium helps you hold fluid'),L('The outdoor start covers your morning light for sleep')])];
     if(ph)csec.push(S('For tonight\'s content',[L('Bank one lesson story for the drive-home video'),L('Change the details so no member could be recognized'),L('No filming at the club without written approval')]));
     add({id:'coach',s:T(9,0),e:end,title:'Coach',cat:'work',note:ph?'Bank one lesson story for the drive-home video.':'',dl:'Details',sec:csec});
