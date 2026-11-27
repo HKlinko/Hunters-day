@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hunter's Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: sticky date header, then one time rail down the left with a yellow ball marking now; blocks sit to its right. */
+  --paper:#F1F4F0; --card:#FFFFFF; --ink:#13263A; --muted:#566878; --line:#D2D9D5;
+  --ball:#DCEB3C; --ballink:#13263A; --sel:#13263A; --selink:#FFFFFF;
+  --work:#2B62A6; --pb:#2A7A4B; --food:#9C5F0E; --body:#7A478F; --content:#C2412B;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --text:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0E2135; --card:#16304A; --ink:#EAF0F4; --muted:#9FB2C2; --line:#2A4560;
+    --ball:#E3F25A; --ballink:#0E2135; --sel:#EAF0F4; --selink:#0E2135;
+    --work:#82B3EC; --pb:#72CE98; --food:#E9B45F; --body:#C9A0DB; --content:#F38F78;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0E2135; --card:#16304A; --ink:#EAF0F4; --muted:#9FB2C2; --line:#2A4560;
+  --ball:#E3F25A; --ballink:#0E2135; --sel:#EAF0F4; --selink:#0E2135;
+  --work:#82B3EC; --pb:#72CE98; --food:#E9B45F; --body:#C9A0DB; --content:#F38F78;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.4}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--work);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0 8px}
+.daterow{display:flex;align-items:center;gap:8px}
+.nav{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.datebox{flex:1;min-width:0;text-align:center}
+.dow{font-family:var(--display);font-weight:800;font-size:40px;line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+.dfull{color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.wk{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;min-width:0}
+.wk b{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.wk span{font-family:var(--display);font-weight:800;font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
+.wk[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--selink)}
+.wk[aria-pressed="true"] b{color:var(--selink);opacity:.75}
+.wk.today::after{content:"";position:absolute;top:4px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--ball);border:1px solid var(--ballink)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px}
+.jump{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.jump input{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 6px;font-size:13px;color:var(--ink)}
+.seg{display:flex;margin-left:auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:6px 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--selink)}
+
+/* Summary */
+main{padding:14px 0 40px}
+.glance{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.glance li{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 9px;font-size:13px;font-weight:500}
+.dot{flex:none;width:9px;height:9px;border-radius:2px;background:var(--c)}
+.nowcard{background:var(--ball);color:var(--ballink);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.nowcard .k{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.nowcard .v{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.05;margin:2px 0 4px;text-wrap:balance}
+.nowcard .n{font-size:13px;font-weight:500}
+.panel{border:1px solid var(--line);background:var(--card);border-radius:12px;margin-bottom:12px}
+.panel>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;align-items:baseline;gap:8px}
+.panel>summary::-webkit-details-marker{display:none}
+.panel .lab{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--content);flex:none}
+.panel .ttl{font-weight:600;min-width:0}
+.panel .more{margin-left:auto;color:var(--muted);font-size:12px;flex:none}
+.panel .in{padding:0 14px 12px;font-size:14px}
+.panel .in p{margin:0 0 6px}
+.panel .in .h{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.setup ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.setup label{display:flex;gap:10px;align-items:flex-start}
+.setup .rm{display:block;font-weight:500}
+.setup .rs{display:block;color:var(--muted);font-size:13px}
+.progress{display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 8px;color:var(--muted);font-size:13px}
+.progress b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Timeline */
+.list{list-style:none;margin:0;padding:0;position:relative}
+.list::before{content:"";position:absolute;left:79px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.row{display:grid;grid-template-columns:70px 20px minmax(0,1fr);align-items:start;margin-bottom:8px;position:relative}
+.time{text-align:right;padding-top:9px;font-family:var(--display);font-variant-numeric:tabular-nums;line-height:1}
+.time .a{font-weight:800;font-size:20px;white-space:nowrap}
+.time .a small{font-weight:600;font-size:12px;margin-left:1px;color:var(--muted)}
+.time .b{display:block;margin-top:3px;font-weight:600;font-size:13px;color:var(--muted)}
+.pin{justify-self:center;margin-top:13px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--c);position:relative;z-index:1}
+.row.live .pin{background:var(--c)}
+.blk{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:9px 10px 9px 11px;min-width:0}
+.row.live .blk{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.row.past .blk{opacity:.72}
+.row.done .ti{text-decoration:line-through;text-decoration-thickness:1px}
+.hd{display:flex;gap:10px;align-items:flex-start}
+.tap{flex:1;min-width:0;display:block;text-align:left;background:none;border:0;padding:0;margin:0;border-radius:6px}
+.tap>span{display:block}
+.tap>.tags{display:flex}
+.tap>.hint{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:13px;font-weight:600;color:var(--c)}
+.chev{display:inline-block;font-size:19px;line-height:.8;transition:transform .15s}
+.row.open .chev{transform:rotate(90deg)}
+.cat{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.ti{font-weight:600;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.nt{color:var(--muted);font-size:13.5px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{font-size:11.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--ink)}
+.det{margin-top:9px;border-top:1px dashed var(--line);padding-top:9px;display:flex;flex-direction:column;gap:12px}
+.det h4{margin:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.det p{margin:3px 0 0;font-size:14px}
+.det ol,.det ul{margin:5px 0 0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.det li .nm,.det li a{font-weight:500}
+.det li .s{color:var(--muted)}
+.det li .d{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+.blk a,.foot a,.panel a{color:var(--work);text-underline-offset:2px}
+.nowline{display:grid;grid-template-columns:70px 20px minmax(0,1fr);align-items:center;margin:2px 0 10px;position:relative}
+.nowline .lbl{text-align:right;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.nowline .ball{justify-self:center;width:18px;height:18px;border-radius:50%;background:var(--ball);border:2px solid var(--ballink);z-index:2;position:relative}
+.nowline .bar{height:2px;background:var(--ink);border-radius:2px;display:flex;align-items:center}
+.nowline .bar span{margin-left:auto;background:var(--paper);padding-left:8px;font-family:var(--display);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);padding:20px 0;text-align:center}
+.foot{margin-top:18px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:6px}
+[hidden]{display:none!important}
+@media (max-width:380px){.dow{font-size:34px}.seg button{padding:6px 8px}.row,.nowline{grid-template-columns:64px 18px minmax(0,1fr)}.list::before{left:72px}.time .a{font-size:18px}}
+@media (prefers-reduced-motion:no-preference){.nowline .ball{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:scale(1.14)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="daterow">
+    <button class="nav" id="prev" aria-label="Previous day">&#8249;</button>
+    <div class="datebox"><div class="dow" id="dow"></div><div class="dfull" id="dfull"></div></div>
+    <button class="nav" id="next" aria-label="Next day">&#8250;</button>
+  </div>
+  <div class="week" id="week"></div>
+  <div class="tools">
+    <button class="btn" id="today">Today</button>
+    <label class="jump" for="pick">Go to <input type="date" id="pick"></label>
+    <div class="seg" role="group" aria-label="Show">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="ess" aria-pressed="false">Essentials</button>
+      <button data-f="con" aria-pressed="false">Content</button>
+    </div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <ul class="glance" id="glance"></ul>
+  <section class="nowcard" id="nowcard" hidden></section>
+  <details class="panel" id="month"></details>
+  <section class="panel setup" id="setup" hidden></section>
+  <div class="progress" id="progress"></div>
+  <ol class="list" id="list"></ol>
+  <div class="foot">
+    <div>Ticks are saved on this device only. Blocks tagged "time varies" are placeholders; your real window may differ.</div>
+    <div>Full detail: <a href="https://claude.ai/artifact/Gr6TUU3nBsYv24NxSuiuUS">Daily Essentials</a> and <a href="https://claude.ai/artifact/1kiMzX3ot6F5AxGbQDbJDS">The Nico the Lefty Playbook</a>.</div>
+  </div>
+</main>
+
+<script>
+/* ---------- Plan data and day builder (no DOM) ---------- */
+var T=function(h,m){return h*60+(m||0)};
+var SL='https://www.strengthlog.com/', DK='https://www.thedinkpickleball.com/', PB='https://pickleball.com/learn/', AA='https://orthoinfo.aaos.org/en/recovery/';
+function L(t,sub,href,desc){return {t:t,sub:sub||'',href:href||'',desc:desc||''}}
+function S(h,items,ordered){return {h:h,items:items,ordered:!!ordered}}
+function P(h,text){return {h:h,p:text}}
+
+var CATS={work:'Work',pb:'Pickleball',food:'Food',body:'Body',content:'Content'};
+
+/* Food */
+var BREAKFAST=[L('Two frozen sausage, egg and cheese sandwiches','microwaved'),L('Greek yogurt cups and a ready-to-drink protein shake','no cooking'),L('Protein shake, peeled hard-boiled eggs, a banana','no cooking'),L('Eggs scrambled in a mug, with toast','90 seconds in the microwave'),L('On the road: Starbucks Spinach, Feta and Egg White Wrap','290 cal, 20 g protein')];
+var DRIVETHRU=[L('Chipotle steak burrito bowl','675 cal, 46 g protein'),L("Arby's Double Roast Beef",'510 cal, 38 g'),L("Arby's Classic Roast Beef",'360 cal, 23 g'),L("Wendy's Large Chili with a Dave's Single, no cheese",'850 cal, 47 g together'),L('Subway Oven Roasted Turkey, footlong','540 cal, 42 g'),L('Two McDoubles','44 g')];
+var COOLER=[L('Two Wild Planet tuna salad kits','16 to 21 g each, eaten from the container'),L('Protein shake and two Greek yogurt cups'),L('Deli turkey or roast beef sub, bought ready-made'),L('Add-ons: beef jerky, string cheese, fruit')];
+var FACTOR=[L('Sesame Teriyaki Filet Mignon','610 cal, 43 g'),L('Garlic-Parmesan Cream Shredded Beef','550 cal, 41 g'),L('Classic Pork Tenderloin and White Cheddar Mac','550 cal, 41 g'),L('Tex-Mex Beef Bowl','530 cal, 34 g'),L('Jamaican Jerk Salmon and Shrimp','680 cal, 43 g')];
+var FROZEN=[L('Life Cuisine Southwest Style Beef Taco Bowl','350 cal, 23 g; add a shake or Greek yogurt'),L('Evol Fire Grilled Steak Bowl','18 g; add a shake or Greek yogurt')];
+var LUNCH_SEC=[S('Drive-thru on the way home',DRIVETHRU),S('No heat, from a cooler bag',COOLER),P('Target',"20 to 40 g of protein. No chicken, no microwave. The numbers come from dietitian roundups, so confirm them in each chain's app.")];
+var DINNER_SEC=[S('Factor meals, no chicken',FACTOR),S('Frozen aisle',FROZEN),S('Or',[L('Any drive-thru order from the lunch list')]),P('Target','30 to 40 g of protein. Factor meals microwave in 2 minutes and the menu rotates weekly.')];
+
+/* Gym */
+var GYM={
+ 1:{name:'Upper body',lifts:[L('Medicine ball rotational throw into a wall','3 x 6 per side','https://itfcoachingreview.com/index.php/journal/article/view/484'),L('Incline dumbbell press','4 x 6 to 10',SL+'dumbbell-incline-press/'),L('Lat pulldown','3 x 6 to 10',SL+'lat-pulldown-with-pronated-grip/'),L('Seated cable row','3 x 8 to 12',SL+'cable-close-grip-seated-row/'),L('Dumbbell shoulder press','3 x 8 to 10',SL+'dumbbell-shoulder-press/'),L('Dumbbell lateral raise','3 x 12 to 15',SL+'dumbbell-lateral-raise/'),L('Cable external shoulder rotation','3 x 12 to 15',SL+'cable-external-shoulder-rotation/'),L('Dumbbell curl','3 x 10 to 12',SL+'dumbbell-curl/'),L('Triceps pushdown with rope','3 x 10 to 12',SL+'tricep-pushdown-with-rope/'),L('Dumbbell wrist extension, palm down','3 x 10 to 20',SL+'dumbbell-wrist-extension/')]},
+ 3:{name:'Lower body and power',lifts:[L('Lateral bound, stick each landing','3 x 5 per side',SL+'lateral-bound/'),L('Single-leg goblet squat, then jumps on the same leg','3 rounds: 6 squats, 4 to 6 jumps per side',DK+'contrast-training-for-pickleball-building-strength-power-that-translates-to-the-court/'),L('Dumbbell Romanian deadlift','3 x 6 to 8',SL+'dumbbell-romanian-deadlift/'),L('Side lunge, holding a dumbbell','3 x 8 per side',SL+'side-lunges-bodyweight/'),L('Seated leg curl','3 x 8 to 10',SL+'seated-leg-curl/'),L('Standing calf raise','3 x 10 to 12',SL+'standing-calf-raise/'),L('Seated calf raise','2 x 12 to 15',SL+'seated-calf-raise/'),L('Copenhagen plank','2 x 20 to 30 s per side',SL+'copenhagen-plank/'),L('Side plank','2 x 30 s per side',SL+'side-plank/')]},
+ 5:{name:'Full body',lifts:[L('Leg press','3 x 8 to 12',SL+'leg-press/'),L('Dumbbell chest press','3 x 8 to 12',SL+'dumbbell-chest-press/'),L('Dumbbell row','3 x 8 to 12',SL+'dumbbell-row/'),L('Hip thrust','3 x 10 to 12',SL+'hip-thrust/'),L('Neutral close-grip lat pulldown','3 x 8 to 12',SL+'neutral-close-grip-lat-pulldown/'),L('Standing cable chest fly','2 x 12 to 15',SL+'standing-cable-chest-fly/'),L('Dumbbell lateral raise','3 x 12 to 20',SL+'dumbbell-lateral-raise/'),L('Reverse dumbbell fly','3 x 12 to 15',SL+'reverse-dumbbell-flyes/'),L('Incline dumbbell curl','3 x 10 to 12',SL+'incline-dumbbell-curl/'),L('Overhead cable triceps extension','3 x 10 to 12',SL+'overhead-cable-triceps-extension/'),L('Cable external shoulder rotation, both arms','2 x 15',SL+'cable-external-shoulder-rotation/')]}
+};
+var GYM_RULES=[L('Stop every set short of failure'),L('Rest 60 to 90 seconds between sets'),L('Add 2 to 10% load once you beat the rep target by 1 to 2 reps'),L('Short on time: do the first four or five lifts'),L('Tournament week: about half the sets at the same weights')];
+
+/* Stretching */
+var HP=DK+'hayden-patriquins-10-minute-hi-routine/';
+var STRETCH=[L('Heel cord stretch, back knee straight','45 s per side',AA+'foot-and-ankle-conditioning-program/'),L('Heel cord stretch with bent knee','45 s per side',AA+'foot-and-ankle-conditioning-program/'),L('Downward dog, leg kick-over, pigeon flow','3 rounds, pigeon each side',HP),L('90/90 hip switches','about 1 minute',HP),L('90/90 lift-offs','a few per side',HP),L('Half-kneeling adductor rock-backs','8 per side',HP),L('Frog stretch','a few slow reps',HP),L('Supine hamstring stretch','45 s per side',AA+'hip-conditioning-program/'),L('Sitting rotation stretch','30 s per side',AA+'spine-conditioning-program/'),L('Crossover arm stretch, paddle arm','3 x 30 s',AA+'rotator-cuff-and-shoulder-conditioning-program/'),L('Forearm extensor stretch, paddle arm','45 s','https://www.world.tennis/en/news-and-media/articles/injury-clinic-tennis-elbow/','Palm down, elbow straight, wrist bent down.')];
+
+/* Skills */
+var SKILLS={
+ 3:{name:'Skills: kitchen day',drills:[
+  L('Straight-ahead dinks','5 min',DK+'ppa-pro-shares-90-minute-pickleball-drilling-blueprint/','Find your feel before anything else.'),
+  L('100-ball dink rally','10 min',PB+'five-pickleball-drills-every-player-should-master-according-to-a-ppa-pro','Crosscourt on both diagonals. A miss resets the count to zero. Give yourselves three lives.'),
+  L('Dink game to 5','8 min',PB+'six-pickleball-drills-that-every-player-needs-in-their-life','No speed-ups, and a ball in the net wipes your score. Alternate weeks with Dink 70.'),
+  L('Half-court kitchen game','12 min','https://thedinkpickleball.com/3-pickleball-drills-collin-johns-cant-live-without','Straight ahead, one dink, then live. Games to 11.'),
+  L('Dead dink hands drill','12 min',PB+'tanner-tomassi-reveals-drilling-routine-to-become-5-0-player','One player floats a dead dink, the other attacks, and you play it out. Scored. Six minutes in each role.'),
+  L('Midcourt transition drill','13 min',DK+'5-pickleball-drills-that-turn-weak-shots-into-weapons/','Stand mid-box, partner feeds a mediocre drive, play the point out. Alternate weeks with the reset game: five resets must bounce in the kitchen before the attacker can go again.')]},
+ 5:{name:'Skills: full-court day',drills:[
+  L('Crosscourt dinks with one target shot','5 min',DK+'ppa-pro-shares-90-minute-pickleball-drilling-blueprint/','Use the block to rep one shot, such as the backhand flick.'),
+  L('Serve and return depth','8 min',DK+'7-pickleball-drills-that-actually-work-for-every-level/','Cones 3 feet inside each baseline, no rally. First to 10 deep serves and 10 deep returns.'),
+  L('Serve, return, third','7 min','https://thekitchenpickle.com/blogs/instruction/two-player-pickleball-drills','Play the first three shots only and read drop or drive early.'),
+  L('30-60-90','10 min',PB+'winning-the-kitchen-battle-pickleball-tips-to-reach-the-next-level','Three thirds in sequence: a drop at 30% paddle speed, a hybrid at 60%, a drive at 90%. Alternate weeks with Drop Factory: drops only, you need 5 points before your partner gets 11.'),
+  L('Slinky','8 min',PB+'five-pickleball-drills-every-player-should-master-according-to-a-ppa-pro','The baseline player works in with drops and resets, then roles reverse.'),
+  L('7-11','15 min',PB+'five-pickleball-drills-every-player-should-master-according-to-a-ppa-pro','Baseline player needs 7, net player needs 11. Switch each game. You may not follow your first third to the net.'),
+  L('Half-court points with serve','7 min','https://thedinkpickleball.com/3-pickleball-drills-collin-johns-cant-live-without','Serve, return, third and kitchen play, straight ahead. Drop this block on days you also play.')]}
+};
+var SKILL_RULES=[L('The 70% bar: a shot you cannot make 70% of the time in practice is not match-ready'),L('Score every drill and keep moving; standing-still drilling has limited value'),L('Warm up with leg swings, lunges and shuffles, not static stretches')];
+var MACHINE=[
+  L('Serves, no machine','5 min',PB+'drilling-like-the-pros-pickleball-training-routines-explained','Hit a water bottle five times from different spots. Serve deep to set up your third, not to ace.'),
+  L('Returns','5 min',DK+'the-4-essential-pickleball-return-targets-to-play-like-a-pro/','Machine at the far baseline feeding deep. Return to the deep and middle targets and close to the kitchen line every rep.'),
+  L('30-60-90 off the machine','10 min',PB+'winning-the-kitchen-battle-pickleball-tips-to-reach-the-next-level','Log clean drops out of 20. The target is 14.'),
+  L('Focus block 1','25 min','','An item marked M on the Focus menu. 10 minutes of fed reps, 10 of the shot plus the next ball, 5 of scored sets of 10.'),
+  L('Focus block 2','25 min','','A second item marked M, same split.'),
+  L('Finisher, 90-minute days only','pick one','','Line drill: machine feeds down the line and you hit every ball back at it. Or midcourt resets: three clean resets from mid-court, then step in.')];
+var SUNDAY=[L("With a partner: replay Saturday's two focus items live",'','','Start every point from that situation. Or pick two Focus menu items marked P.'),L('Solo with a wall','','','Alternate forehand and backhand volleys at chest height for 20 in a row, then dink, step in and block.'),L('Or take it off')];
+var MENS=[L('The left-side forehand takes the middle'),L('Creep toward the middle when your partner is being targeted'),L('Two-thing rule: cover only the two most likely shots'),L('Against a lefty-righty pair, go wide to the backhands')];
+var MIXED=[L('Forehand takes the middle'),L('The right-side player takes the middle return about 80% of the time'),L('Decide in advance who takes the middle dink'),L("Commit fully or not at all when taking your partner's fourth")];
+
+/* Content */
+var PILLAR={
+ rally:{name:'Rally + one line',how:"One point from this week's match footage with a joke or a tip on screen.",hooks:['When the 3.5 finally figures out who the coach is aiming at','Pickleball is easier when you stop trying to win the point','The laziest way to win a hands battle','I did not mean to hit that. I am keeping it.']},
+ coach:{name:"Coach's eye",how:'Series: One-ball fix. One mistake and one fix, on court, under 30 seconds.',hooks:["Do you have this pickleball shot yet? Most 4.0s don't.",'Stop backing up on this ball','The one fix I give in almost every pickleball lesson','You are standing in the wrong spot after your return']},
+ drive:{name:'The drive home',how:"Series: Things I can't say in a lesson. Number the episode.",hooks:["I can't say this in a lesson, so I'm saying it here",'Three lessons today. Same mistake in all three.',"A player asked me if they're ready for 4.0. Here's what I wanted to say.",'What your pickleball coach is thinking when you blame the paddle']},
+ opinion:{name:'Strong opinion',how:'One clear take that splits the comments. Film it parked in the car.',hooks:['Should the lob be allowed in rec play? Be honest.','Can a 5.0 woman beat a 5.0 man in a hands battle?','Drilling or playing: which one made you better?']},
+ life:{name:'Life thread',how:'',hooks:[]},
+ gear:{name:"Coach's buying guide",how:'A searchable title: which paddle a 3.5 should buy, what you tell students to skip.',hooks:['The pickleball paddle I tell every 3.5 to buy','Stop buying this before you can hit a third-shot drop','Best pickleball paddle under $100, from a teaching pro']},
+ reply:{name:'Ask the pro',how:'A video reply to a comment. If there are none yet, post a spare drive-home video.',hooks:[]},
+ machine:{name:'Solo drill Saturday',how:'One drill a week viewers can do alone, with no partner and no machine.',hooks:['One solo pickleball drill that fixed my third-shot drop','No partner? Do this pickleball drill for 10 minutes']},
+ debate:{name:'Debate question',how:'A question with two possible answers. 20 seconds.',hooks:['Should the lob be allowed in rec play? Be honest.','Drilling or playing: which one made you better?','Can a 5.0 woman beat a 5.0 man in a hands battle?']}
+};
+var LIFE=[{t:'Full day: lessons until noon, then your own gym session and match',h:"I teach pickleball all morning and still play at night. Here's the full day."},{t:'Girlfriend bit if she is up for it; otherwise your solo day-off routine',h:'What dating a pickleball coach is really like'},{t:'Gym and food: what a coach on court six days a week eats and lifts',h:"What a pickleball pro eats when he's on court six days a week"}];
+var EDIT_RULES=[L('The hook is on screen and spoken in the first second. No title card.'),L('One idea per video. Text is one short line.'),L('Rally clips run the length of the point and stop when it ends'),L('End on the last useful frame, then a 1.5 second follow line')];
+var CAPTION=[L('Put "pickleball" in the title or first line'),L('End with a question that has two possible answers'),L('3 to 5 hashtags, all pickleball'),L('Upload the original file to TikTok, Instagram Reels and YouTube Shorts')];
+
+/* Launch-week videos to record before December 1 */
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function D3(a){return new Date(a[0],a[1],a[2])}
+function shortDate(a){var x=D3(a);return DN[x.getDay()]+' '+MN[x.getMonth()]+' '+x.getDate()}
+function sameA(d,a){return d.getFullYear()===a[0]&&d.getMonth()===a[1]&&d.getDate()===a[2]}
+var PRE=[
+ {id:'v-drive1',n:1,rec:[2026,10,28],post:[[2026,11,1]],pk:'drive',s:T(11,35),e:T(11,45),title:"Record: Things I can't say in a lesson, episode 1",short:"Things I can't say in a lesson, episode 1",where:'Parked in your car, on your own',tags:['solo'],how:['Use a lesson story from this week; change the details so no member could be recognized','Same seat and framing you will use every work day','Say the hook in the first second','30 to 45 seconds']},
+ {id:'v-opinion',n:1,rec:[2026,10,28],post:[[2026,11,4]],pk:'opinion',s:T(11,45),e:T(11,55),title:'Record: Strong opinion',short:'Strong opinion',where:'Same parked-car setup, right after episode 1',tags:['solo'],how:['One clear take that splits the comments','End on the question','About 20 seconds']},
+ {id:'v-coach1',n:1,rec:[2026,10,29],post:[[2026,11,2]],pk:'coach',s:T(11,50),e:T(12,0),title:'Record: One-ball fix, episode 1',short:'One-ball fix, episode 1',where:'Last 10 minutes of your Sunday wildcard session, on your own',tags:['solo'],how:['Tripod at the side of the court, you in frame','Drop-feed the ball yourself: show the wrong version, then the right one','Pick a fix that needs no second player: contact point, footwork, paddle position, a drop or a serve','One mistake and one fix, under 30 seconds']},
+ {id:'v-life',n:1,rec:[2026,10,30],post:[[2026,11,5]],pk:'life',s:T(7,50),title:'Record: full-day clips',short:'Full-day life thread',where:'Through the day: leaving home, the parked car, the gym, the court tonight',tags:['solo','through the day'],how:['Prop the phone or hold it yourself; no one else needed','5 to 8 clips, 3 to 5 seconds each','No filming at the club unless you have written approval','Record one voiceover line per clip tonight']},
+ {id:'v-spare',n:0,rec:[2026,10,30],post:[],pk:'drive',s:T(12,5),e:T(12,10),title:'Record: drive-home video, spare',short:'Drive-home video, spare',where:'Parked at work after your last lesson',tags:['solo','starts the daily habit'],how:['Same seat and framing as Saturday','One story or one opinion from this morning','Keep it as a spare for a missed day']},
+ {id:'v-rallies',n:2,rec:[2026,10,30],post:[[2026,11,3],[2026,11,6]],pk:'rally',s:T(16,55),e:T(17,0),title:"Record: tonight's match for 2 rally posts",short:"Two rallies from Monday's match",where:'Tripod behind the baseline for the whole 5:00 to 7:00 session; no one has to run the camera',tags:['tripod, no helper'],how:["Get the other players' OK before you record",'Note the clock when a good point happens','You need 2 rallies you can caption in one line','No usable point? Film one clean shot off a drop feed on your own and caption it the same way']}
+];
+var PRE_EDIT=[
+ {id:'e-edit1',rec:[2026,10,29],s:T(14,0),e:T(15,0),title:'Edit and schedule the first three posts',note:'Episode 1, One-ball fix and the strong opinion.',posts:[[2026,11,1],[2026,11,2],[2026,11,4]]},
+ {id:'e-edit2',rec:[2026,10,30],s:T(20,0),e:T(20,40),title:'Edit and schedule the last three posts',note:'Two rallies and the full-day video.',posts:[[2026,11,3],[2026,11,5],[2026,11,6]]}
+];
+function hookFor(pk,pd){if(pk==='life')return LIFE[Math.floor(dayIndex(pd)/7)%LIFE.length].h;return pick(PILLAR[pk].hooks,pd)}
+function preItem(v){
+  var posts=v.post.map(shortDate).join(' and ');
+  var sec=[P('Posts',posts?posts+' at noon, as '+PILLAR[v.pk].name+'.':'Not scheduled. Use it on a day you miss.'),P('Where',v.where+'.')];
+  if(v.post.length){v.post.forEach(function(a,i){sec.push(P(v.post.length>1?'Hook idea, '+shortDate(a):'Hook idea',hookFor(v.pk,D3(a))))})}
+  else sec.push(P('Hook idea',hookFor(v.pk,D3(v.rec))));
+  sec.push(S('How',v.how.map(function(x){return L(x)})));
+  return {id:v.id,g:true,s:v.s,e:v.e,title:v.title,cat:'content',note:posts?'For '+posts+'.':'A spare for a missed day.',tags:(v.tags||[]).concat(['before launch']),dl:'Hook and how',sec:sec};
+}
+function preEdit(v){
+  var rows=v.posts.map(function(a){var x=D3(a);return L(shortDate(a)+', noon',PILLAR[NOON[x.getDay()]].name)});
+  return {id:v.id,g:true,s:v.s,e:v.e,title:v.title,cat:'content',note:v.note,tags:['before launch'],dl:'3 posts to schedule',sec:[S('Schedule',rows),S('Editing rules',EDIT_RULES),S('Caption',CAPTION)]};
+}
+
+// Noon post by weekday (0 = Sun) and evening post by phase.
+var NOON=['rally','rally','drive','coach','rally','opinion','life'];
+var EVE2={2:'coach',5:'drive',0:'reply'};
+var EVE3=['debate','drive','coach','reply','drive','rally','machine'];
+
+var MONTHS={
+ 202612:['Setup and first 30 posts','Holiday angles: gift ideas from a coach, what players ask for and should ask for instead.','Handle, bio and club approval settled. 30 posts live.'],
+ 202701:['New-player wave','"Things I can\'t say in a lesson" and "One-ball fix" start, aimed at people who began playing this winter. The weekly buying guide starts on Sundays.','Two numbered series at 8+ episodes each.'],
+ 202702:['Double down','Remake your 3 best posts three ways each. Drop the weakest pillar for the month.','You can name your top 2 formats from data.'],
+ 202703:['Borrow audiences','Clips with other 5.0s and local pros. Reply to bigger creators\' tips with your coaching view. Start "Same ball, 3.5 vs 5.0."','First collab post live. Up to 9 posts a week.'],
+ 202704:['Tournament arc and first long video','"Road to the tournament" begins. First long video: your own match with coach commentary.','Entered a local event. 2 long videos live.'],
+ 202705:['Play the event, in public','Prep, match day, and an honest debrief from the car.','Arc finished. First affiliate code or creator program applied for.'],
+ 202706:["Nico's pace",'Second daily post begins. A 30-day public challenge, such as one shot rebuilt in a month.','12+ posts a week for 4 straight weeks.'],
+ 202707:['Guests','Long videos with a named guest: a local pro, a club director, a paddle rep. Cut each into 3 shorts.','4 guest videos live.'],
+ 202708:['Gear verdicts','Honest takes on what you and your students use, with your code.','First commission earned.'],
+ 202709:['Your own offer','Content that points to what you sell: outside lessons, clinics, or the facility programming idea.','One offer linked in every bio.'],
+ 202710:['Second arc','A fall tournament or a second challenge. Pre-build holiday deal lists.','Arc finished. Deal content drafted.'],
+ 202711:['Deals and year in review','Black Friday picks, then a "one year of posting" recap.',"Year reviewed. Next year's plan written."]
+};
+var PHASE_NAME=['','Phase 1: Sprint, 7 shorts a week','Phase 2: Build, 9 to 10 shorts a week',"Phase 3: Nico's pace, 12 to 14 shorts a week"];
+
+function ym(d){return d.getFullYear()*100+d.getMonth()+1}
+function phaseFor(d){var n=ym(d);if(n<202612)return 0;if(n<=202702)return 1;if(n<=202705)return 2;return 3}
+function dayIndex(d){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function pick(arr,d){return arr.length?arr[dayIndex(d)%arr.length]:''}
+function isLastSunday(d){var n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7);return n.getMonth()!==d.getMonth()}
+function clock(min){var h=Math.floor(min/60),m=min%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+(m<10?'0':'')+m+' '+ap}
+
+function postItem(id,s,pk,d,second){
+  var p=PILLAR[pk], note=p.how, sec=[], hook='';
+  if(pk==='life'){var lf=LIFE[Math.floor(dayIndex(d)/7)%LIFE.length];note=lf.t+'.';hook=lf.h}
+  else hook=pick(p.hooks,d);
+  sec.push(P('What it is',note));
+  if(hook)sec.push(P('Hook idea',hook));
+  sec.push(S('Caption',CAPTION));
+  sec.push(P('If it is not scheduled','Post it by hand from your phone, then tick this off.'));
+  return {id:id,s:s,title:(second?'Second post: ':'Post goes out: ')+p.name,cat:'content',note:note,tags:['scheduled on Sunday'],dl:'Hook and caption',sec:sec};
+}
+
+function buildDay(d){
+  var w=d.getDay(), ph=phaseFor(d), wk=w>=1&&w<=5, it=[], glance=[];
+  function add(o){it.push(o)}
+  var n=ym(d);
+
+  add({id:'up',s:T(7,40),title:'Up',cat:'body',note:wk?'Same time every day.':'Same time on days off.',dl:'Sleep window',sec:[P('Sleep window','Lights out at 10:40 pm, up at 7:40 am. That is a 9-hour window.'),P('Days off','Keep the same wake time. Sleep to 8:40 or 9:40 only as catch-up after short weeknights.')]});
+  add({id:'bfast',s:T(7,45),title:'Breakfast',cat:'food',note:'20 to 40 g of protein, under 5 minutes.',dl:'5 options',sec:[S('Options',BREAKFAST),P('Target','20 to 40 g of protein here. Across the day: about 115 to 163 g, in servings every 3 to 4 hours.')]});
+
+  if(wk){
+    var end=w===2?T(12,30):w===4?T(11,30):T(12,0);
+    add({id:'drive1',s:T(8,0),e:T(9,0),title:'Drive to The Reserve',cat:'work',dl:'Details',sec:[P('Plan','One hour. Leave by 8:00 for a 9:00 start.'),S('If you skipped breakfast',[BREAKFAST[4]])]});
+    var csec=[P('Hours',clock(T(9,0))+' to '+clock(end)+'.'),S('On court',[L('Keep fluid loss under 2% of body weight; sodium helps you hold fluid'),L('The outdoor start covers your morning light for sleep')])];
+    if(ph)csec.push(S('For tonight\'s content',[L('Bank one lesson story for the drive-home video'),L('Change the details so no member could be recognized'),L('No filming at the club without written approval')]));
+    add({id:'coach',s:T(9,0),e:end,title:'Coach',cat:'work',note:ph?'Bank one lesson story for the drive-home video.':'',dl:'Details',sec:csec});
+    add({id:'lunch',s:end,title:'Lunch',cat:'food',note:'Cooler bag now, or a drive-thru on the way home.',dl:'10 options',sec:LUNCH_SEC});
+    if(ph)add({id:'filmdrive',s:end+5,e:end+10,title:'Film the drive-home video',cat:'content',note:'Parked, same seat, 30 to 45 seconds. Never while driving.',tags:['solo'],dl:'Hook and how',sec:[P('Hook idea',pick(PILLAR.drive.hooks,d)),S('How',[L('Park first. Same seat and framing every day.'),L('One lesson story or one opinion'),L('Say the hook in the first second'),L('30 to 45 seconds, one take if you can')]),P('Why daily','Five a week gives you 2 to post and 3 spares for missed days.')]});
+    add({id:'drive2',s:end+10,e:end+70,title:'Drive home',cat:'work',dl:'Drive-thru orders',sec:[P('Plan','One hour. Home about '+clock(end+70)+'.'),S('Drive-thru orders',DRIVETHRU)]});
+    glance.push(['work','Coach '+clock(T(9,0))+' to '+clock(end)]);
+  }else{
+    add({id:'lunch',s:T(12,0),title:'Lunch',cat:'food',note:'20 to 40 g of protein.',dl:'10 options',sec:LUNCH_SEC});
+    glance.push(['work','Day off']);
+  }
+
+  if(GYM[w]){
+    var gsec=[S('Lifts, in order',GYM[w].lifts,true),S('Rules',GYM_RULES)];
+    if(w===1)gsec.push(P('After','You play at 5:00, under 4 hours away. Refuel with carbs and protein: about 65 g of carbohydrate plus 16 to 33 g of protein per hour.'));
+    add({id:'gym',s:T(13,15),e:T(14,5),title:'Gym: '+GYM[w].name,cat:'body',note:'About 50 minutes. Stop every set short of failure.',dl:GYM[w].lifts.length+' exercises',sec:gsec});
+    glance.push(['body','Gym: '+GYM[w].name]);
+  }
+
+  if(ph&&w===4)add({id:'editthu',s:T(13,30),e:T(14,0),title:"Pull the week's best rallies",cat:'content',note:'30 minutes with Monday and Tuesday footage.',dl:'How',sec:[S('How',[L('Jump to the clock times you noted during play'),L('Save 3 to 5 candidate rallies as separate clips'),L("Add tonight's footage on Sunday")]),S('What makes a good clip',[L('One rally, start to finish'),L('Something you can caption in one line: a joke, a rule that sounds wrong, or a shot question')])]});
+  if(ph===3&&w===3)add({id:'editwed',s:T(14,30),e:T(15,30),title:'Second edit block',cat:'content',note:'60 minutes for the evening posts.',dl:'What to cut',sec:[S('What to cut',[L('The 3 spare drive-home videos'),L('Extra rallies'),L('Video replies to comments')]),S('Editing rules',EDIT_RULES)]});
+
+  add({id:'snack',s:T(15,0),e:T(16,0),title:'Snack',cat:'food',note:GYM[w]?'After the gym.':(w===2||w===4?'Before play.':'Keep the 3 to 4 hour protein spacing.'),dl:'Options',sec:[S('Options',COOLER),P('Nap','If you need one: under 30 minutes, between 1:00 and 4:00 pm.')]});
+  if(ph)add({id:'comments',s:w===0?T(12,30):T(15,30),e:w===0?T(12,40):T(15,40),title:'Comments',cat:'content',note:"Reply on today's post, then 5 comments on bigger accounts.",dl:'Details',sec:[S('Do',[L("Reply to every comment on today's post"),L('Leave 5 thoughtful comments on bigger pickleball accounts'),L('Save any good question for an Ask the pro video reply')])]});
+
+  // Pickleball
+  if(w===1||w===2||w===4){
+    var fixed=w===1;
+    if(ph)add({id:'tripod',s:T(16,55),e:T(17,0),title:'Set up the tripod',cat:'content',note:'Behind the baseline, recording the whole session. No one has to run it.',tags:['no helper needed'],dl:'Setup',sec:[S('Setup',[L('Phone on a tall tripod or fence mount behind the baseline'),L("Get the other players' OK before you record"),L('Record the whole session; you need 3 rallies a week'),L('When a good point happens, note the clock so you can find it')]),P('If no point is usable','Film one clean shot off a drop feed on your own and caption it the same way.')]});
+    var around=[L('Warm up with leg swings, lunges and shuffles'),L('Chocolate milk in the car after')];
+    if(!fixed)around.push(L('End by 8:40 pm, 9:40 at the latest, to protect the 10:40 lights out'));
+    add({id:'play',s:T(17,0),e:T(19,0),title:'Play, 2 hours',cat:'pb',note:'Pick one drilled shot and force it.',tags:fixed?[]:['time varies'],dl:'Game plan',sec:[P('In games','Pick one shot from this week\'s drilling and force it. Drilled shots only stick when you use them in games.'),S("Men's doubles",MENS),S('Mixed doubles',MIXED),S('Before and after',around)]});
+    glance.push(['pb',fixed?'Play 5:00 to 7:00 pm':'Play 2 hours']);
+  }else if(w===3||w===5){
+    add({id:'skills',s:T(16,30),e:T(17,30),title:SKILLS[w].name,cat:'pb',note:'With your partner, 60 minutes.',tags:['time varies'],dl:SKILLS[w].drills.length+' drills',sec:[S('Drills, in order',SKILLS[w].drills,true),S('Rules',SKILL_RULES),P('Some weeks','You also play 2 hours today.'+(w===5?' If so, drop the last drill.':''))]});
+    if(ph&&w===3)add({id:'filmtip',s:T(17,10),e:T(17,30),title:"Film Coach's eye tips with your partner",cat:'content',note:'Your one day with a helper. Batch everything that needs a second person.',tags:['helper day'],dl:'What to film',sec:[P('Hook idea',pick(PILLAR.coach.hooks,d)),S('Film today',[L("This week's One-ball fix",'','','Your partner feeds. Show the wrong version, then the right one.'),L(ph>1?'The second tip for this week':'A second tip as a spare'),L('Any two-person clip you want on file','','','A hands battle, a dink pattern, or Same ball, 3.5 vs 5.0.')]),S('How',[L('Tripod at the side of the court, both of you in frame'),L('One mistake and one fix per video, under 30 seconds'),L('Last 20 minutes of training')])]});
+    if(ph&&w===5)add({id:'filmtip',s:T(17,20),e:T(17,30),title:'Film one solo tip',cat:'content',note:'On your own: tripod and a drop feed.',tags:['solo'],dl:'Hook and how',sec:[P('Hook idea',pick(PILLAR.coach.hooks,d)),S('How',[L('Tripod at the side of the court, you in frame'),L('Drop-feed the ball yourself'),L('Pick a fix that needs no second player: contact point, footwork, paddle position, a drop or a serve'),L('Under 30 seconds')]),P('Use',ph>1?"The week's second Coach's eye post if Wednesday only gave you one.":'A spare for a missed day.')]});
+    glance.push(['pb',SKILLS[w].name]);
+  }else if(w===6){
+    add({id:'machine',s:T(10,0),e:T(11,30),title:'Ball machine focus day',cat:'pb',note:'60 to 90 minutes. Two Focus menu items marked M.',tags:['time varies'],dl:'Session plan',sec:[S('Session plan',MACHINE,true),S('Rules',[L('Pick two Focus menu items marked M each week'),L('An item comes off your list when you hold 70% across two weeks'),L('Warm up with leg swings, lunges and shuffles')])]});
+    if(ph){
+      add({id:'filmmachine',s:T(10,5),e:T(10,15),title:'Film the solo drill',cat:'content',note:'One drill viewers can do alone. No machine in the shot.',tags:['solo'],dl:'How',sec:[S('How',[L('Film during your serve block, before the machine comes out'),L('Tripod behind the baseline'),L('60 seconds of one drill: serves at a water bottle, drops off a drop feed, or wall volleys'),L('Say what the drill fixes in the first second')]),P('Series idea','Same ball, 3.5 vs 5.0: show the common choice, then yours, off a drop feed.')]});
+      var nxt=LIFE[(Math.floor(dayIndex(d)/7)+1)%LIFE.length];
+      add({id:'filmlife',s:T(13,0),title:'Film life-thread clips',cat:'content',note:"Short clips through the day for next Saturday's post.",tags:['solo','any time today'],dl:"Next week's angle",sec:[P("Next week's angle",nxt.t+'.'),P('Hook idea',nxt.h),S('How',[L('5 to 8 short clips, 3 to 5 seconds each'),L('Record a voiceover line for each afterward')])]});
+    }
+    glance.push(['pb','Ball machine, 60 to 90 min']);
+  }else{
+    add({id:'wild',s:T(11,0),e:T(12,0),title:'Wildcard skills session',cat:'pb',note:'Off, or 60 minutes.',tags:['optional','time varies'],dl:'3 options',sec:[S('Options',SUNDAY)]});
+    glance.push(['pb','Off, or 60-min wildcard']);
+  }
+
+  // Content: posting and Sunday admin
+  if(ph){
+    var noon=NOON[w]; if(w===0&&n>=202701)noon='gear';
+    add(postItem('post1',T(12,0),noon,d,false));
+    var eve=ph===3?EVE3[w]:(ph===2?EVE2[w]:null);
+    if(eve)add(postItem('post2',T(19,0),eve,d,true));
+    glance.push(['content','Post: '+PILLAR[noon].name+(eve?' + '+PILLAR[eve].name:'')]);
+    var storyDay=ph>1||w===1||w===3||w===5||w===6;
+    if(storyDay)add({id:'story',s:T(18,45),title:'Instagram Story',cat:'content',note:'One frame from your day.',tags:ph===1?['3 to 5 days a week']:['daily'],dl:'Ideas',sec:[S('Ideas',[L('The parked car after lessons'),L('One set at the gym'),L('The court before play'),L('Dinner')]),P('Why','Stories are where the personal thread lives day to day.')]});
+    if(ph>1&&w===3)add({id:'carousel',s:T(12,2),title:'Instagram carousel goes out',cat:'content',note:'A tip list people save.',tags:['weekly'],dl:'Format',sec:[S('Format',[L('A list people save, such as 5 things I fix in every 3.5'),L('One tip per slide')])]});
+    if(w===0){
+      add({id:'editsun',s:T(14,0),e:T(15,30),title:"Edit and schedule next week's shorts",cat:'content',note:'90 minutes. One post a day around noon.',dl:'What to cut',sec:[S('What to cut',[L('3 rallies from Mon, Tue and Thu footage'),L("Coach's eye tips from Wednesday, plus Friday's solo tip"),L('The 2 strongest drive-home videos; keep 3 spares'),L("Saturday's solo drill and the life thread")]),S('Editing rules',EDIT_RULES),P('Schedule','One a day around noon'+(ph===3?', and a second around 7 pm.':ph===2?', plus the extra evening posts.':'.'))]});
+      if(isLastSunday(d))add({id:'review',s:T(15,30),e:T(16,0),title:'Monthly review',cat:'content',note:'30 minutes, last Sunday of the month.',dl:'How',sec:[S('How',[L("Sort the month's posts by views"),L('Write down the top 3 and bottom 3'),L('Note what the first second of each looked like'),L('Shift next month by one post a week toward what won')]),S('Rules',[L('A pillar under your median for 8 straight weeks gets cut or changed')])]});
+      else add({id:'review',s:T(15,30),e:T(15,45),title:'Review the numbers',cat:'content',note:'15 minutes.',dl:'What to track',sec:[S('Track',[L('Posts published against the target for your phase'),L('Views at 48 hours for each post, and your running median'),L('Shares and saves per post'),L('New followers on each platform')]),S('Rules',[L('Any post at 3 times your median gets remade twice within 7 days'),L('Never miss two days in a row; post a spare drive-home video instead')])]});
+      var dom=Math.ceil(d.getDate()/7);
+      if(ph===3||(n>=202704&&n<=202705&&(dom===1||dom===3)))add({id:'long',s:T(16,0),e:T(17,0),title:'Long video: finish and publish',cat:'content',note:n<=202706?'Your own match with coach commentary.':'A named guest and a specific claim in the title.',dl:'Details',sec:[S('Do',[L(n<=202706?'Your own match with coach commentary':'A conversation with a named guest: a local pro, a club director, a paddle rep'),L('Title: a named person plus a specific claim'),L('Cut it into 3 shorts for the week')])]});
+    }
+  }
+
+  // Launch-week recording, before the plan starts
+  if(ph===0){
+    var rc=0;
+    PRE.forEach(function(v){if(sameA(d,v.rec)){add(preItem(v));rc+=v.n}});
+    PRE_EDIT.forEach(function(v){if(sameA(d,v.rec))add(preEdit(v))});
+    if(rc)glance.push(['content','Record '+rc+' launch video'+(rc>1?'s':'')]);
+    else if(it.some(function(x){return x.g}))glance.push(['content','Edit launch videos']);
+  }
+
+  // Evening essentials
+  var dinner=(w===1||w===2||w===4)?T(19,30):T(18,30);
+  add({id:'dinner',s:dinner,title:'Dinner',cat:'food',note:'Ready-made, 30 to 40 g of protein.',dl:'8 options',sec:DINNER_SEC});
+  add({id:'shower',s:T(20,40),e:T(21,40),title:'Warm shower',cat:'body',note:'About 10 minutes, any time in this window.',dl:'Details',sec:[S('How',[L('104 to 109 F'),L('As little as 10 minutes'),L('1 to 2 hours before bed')]),P('Why','It shortens the time it takes to fall asleep.')]});
+  add({id:'casein',s:T(21,45),title:'Cottage cheese or Greek yogurt',cat:'food',note:"Only if the day's protein is short.",tags:['optional'],dl:'Details',sec:[P('When','Only if you are under about 115 g of protein for the day. Aim for 30 to 40 g here.'),S('Options',[L('Cottage cheese'),L('Greek yogurt')])]});
+  add({id:'stretch',s:T(22,0),e:T(22,18),title:'Stretch',cat:'body',note:'18 minutes, holds of 30 to 45 seconds.',dl:'11 stretches',sec:[S('Routine, in order',STRETCH,true),P('Short on time','Do lines 1, 2, 4, 10 and 11: both calf stretches, the 90/90 hip switches, the crossover arm stretch and the forearm stretch.'),P('Note','Static stretching stays at night. Before play, use leg swings, lunges and shuffles.')]});
+  add({id:'lights',s:T(22,40),title:'Lights out',cat:'body',note:'Eye mask on, TV sound low and constant.',dl:'Sleep setup',sec:[S('The TV stays on: cut the light',[L('Wear an eye mask'),L('Turn the picture off and keep the sound, if your TV allows it'),L('Otherwise dim it and set the color warm')]),S('The TV stays on: flatten the sound',[L('Volume low and constant'),L('Volume leveling on')]),S('Also',[L('No caffeine, alcohol or heavy meals close to bedtime'),L('Floor: asleep by 12:40 am at the very latest')])]});
+
+  it.sort(function(a,b){return a.s-b.s});
+  return {items:it,glance:glance,phase:ph};
+}
+
+if(typeof module!=='undefined')module.exports={buildDay:buildDay,phaseFor:phaseFor,clock:clock,PRE:PRE,PRE_EDIT:PRE_EDIT};
+
+/* ---------- Page ---------- */
+if(typeof document!=='undefined')(function(){
+  var DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var mem={};
+  var store={
+    get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]||null)}catch(e){return mem[k]||null}},
+    set:function(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+  function p2(n){return (n<10?'0':'')+n}
+  function key(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+  function sameDay(a,b){return key(a)===key(b)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function $(id){return document.getElementById(id)}
+
+  var view=new Date(); view.setHours(0,0,0,0);
+  var filter='all', open={};
+
+  function setView(d){view=new Date(d.getFullYear(),d.getMonth(),d.getDate());open={};render();window.scrollTo(0,0)}
+  function shift(n){setView(new Date(view.getFullYear(),view.getMonth(),view.getDate()+n))}
+
+  function renderHeader(){
+    var now=new Date();
+    $('dow').textContent=DOW[view.getDay()];
+    $('dfull').textContent=MONL[view.getMonth()]+' '+view.getDate()+', '+view.getFullYear()+(sameDay(view,now)?' · today':'');
+    $('pick').value=key(view);
+    var wkEl=$('week'); wkEl.textContent='';
+    var off=(view.getDay()+6)%7;
+    for(var i=0;i<7;i++){
+      (function(i){
+        var d=new Date(view.getFullYear(),view.getMonth(),view.getDate()-off+i);
+        var b=el('button','wk'+(sameDay(d,now)?' today':''));
+        b.setAttribute('aria-pressed',sameDay(d,view)?'true':'false');
+        b.setAttribute('aria-label',DOW[d.getDay()]+' '+MON[d.getMonth()]+' '+d.getDate());
+        b.appendChild(el('b','',DOW[d.getDay()].slice(0,3)));
+        b.appendChild(el('span','',String(d.getDate())));
+        b.addEventListener('click',function(){setView(d)});
+        wkEl.appendChild(b);
+      })(i);
+    }
+  }
+
+  function timeCell(it){
+    var t=el('div','time');
+    var c=clock(it.s).split(' ');
+    var a=el('span','a',c[0]); a.appendChild(el('small','',c[1])); t.appendChild(a);
+    if(it.e!=null)t.appendChild(el('span','b','to '+clock(it.e).replace(' ','')));
+    return t;
+  }
+
+  function detailBody(it){
+    var box=el('div','det'); box.id='d-'+it.id;
+    (it.sec||[]).forEach(function(sec){
+      var g=el('div','grp');
+      g.appendChild(el('h4','',sec.h));
+      if(sec.p){g.appendChild(el('p','',sec.p))}
+      if(sec.items){
+        var list=el(sec.ordered?'ol':'ul');
+        sec.items.forEach(function(x){
+          var li=el('li');
+          if(x.href){var a=el('a','',x.t);a.href=x.href;a.rel='noopener';li.appendChild(a)}else li.appendChild(el('span','nm',x.t));
+          if(x.sub)li.appendChild(el('span','s',' · '+x.sub));
+          if(x.desc)li.appendChild(el('span','d',x.desc));
+          list.appendChild(li);
+        });
+        g.appendChild(list);
+      }
+      box.appendChild(g);
+    });
+    return box;
+  }
+
+  function visible(it){return filter==='all'||(filter==='con'?it.cat==='content':it.cat!=='content')}
+
+  function render(){
+    renderHeader();
+    var now=new Date(), isToday=sameDay(view,now), nowMin=now.getHours()*60+now.getMinutes();
+    var day=buildDay(view), k='agenda:'+key(view), GK='agenda:launch';
+    function isDone(it){var arr=store.get(it.g?GK:k)||[];return arr.indexOf(it.id)>-1}
+    function rerender(){var y=window.scrollY;render();window.scrollTo(0,y)}
+
+    var g=$('glance'); g.textContent='';
+    day.glance.forEach(function(x){var li=el('li');var dot=el('span','dot');dot.style.setProperty('--c','var(--'+x[0]+')');li.appendChild(dot);li.appendChild(document.createTextNode(x[1]));g.appendChild(li)});
+
+    var m=$('month'), md=MONTHS[view.getFullYear()*100+view.getMonth()+1];
+    m.textContent='';
+    var sum=el('summary');
+    sum.appendChild(el('span','lab',MONL[view.getMonth()]));
+    if(day.phase===0){
+      sum.appendChild(el('span','ttl','Posting starts Tuesday, December 1'));
+      m.appendChild(sum);
+      var inn0=el('div','in'); inn0.appendChild(el('p','','Until then, the content tasks are the 6 videos to record and edit so the first week is ready to post.')); m.appendChild(inn0);
+    }else{
+      sum.appendChild(el('span','ttl',md?md[0]:'Keep the weekly mix going'));
+      sum.appendChild(el('span','more','details'));
+      m.appendChild(sum);
+      var inn=el('div','in');
+      inn.appendChild(el('p','h',PHASE_NAME[day.phase]));
+      if(md){inn.appendChild(el('p','','On top of the weekly mix: '+md[1]));inn.appendChild(el('p','','Done by month end: '+md[2]))}
+      else inn.appendChild(el('p','','The 12-month plan ran through November 2027. Write the next one from your year review.'));
+      m.appendChild(inn);
+    }
+
+    var su=$('setup'); su.textContent='';
+    var ldone=store.get(GK)||[], lall=PRE.concat(PRE_EDIT), lleft=lall.filter(function(v){return ldone.indexOf(v.id)<0}).length;
+    var showLaunch=day.phase===0||(view.getFullYear()===2026&&view.getMonth()===11&&view.getDate()<=6&&lleft>0);
+    if(showLaunch&&filter!=='ess'){
+      su.hidden=false;
+      var box=el('div','in'); box.style.paddingTop='12px';
+      function checkRow(ul,storeKey,id,main,sub,after){
+        var cur0=store.get(storeKey)||[];
+        var li=el('li'),lab=el('label'),cb=el('input');cb.type='checkbox';cb.id='s-'+id;cb.checked=cur0.indexOf(id)>-1;
+        cb.addEventListener('change',function(){var cur=store.get(storeKey)||[];var i=cur.indexOf(id);if(cb.checked&&i<0)cur.push(id);if(!cb.checked&&i>-1)cur.splice(i,1);store.set(storeKey,cur);if(after)after()});
+        var tx=el('span','');tx.appendChild(el('span','rm',main));if(sub)tx.appendChild(el('span','rs',sub));
+        lab.appendChild(cb);lab.appendChild(tx);li.appendChild(lab);ul.appendChild(li);
+      }
+      box.appendChild(el('p','h','Record and edit before December 1 · '+(lall.length-lleft)+' of '+lall.length+' tasks done'));
+      var vl=el('ul');
+      PRE.forEach(function(v){checkRow(vl,GK,v.id,v.short,'Record '+shortDate(v.rec)+(v.post.length?' · posts '+v.post.map(shortDate).join(' and '):' · spare'),rerender)});
+      PRE_EDIT.forEach(function(v){checkRow(vl,GK,v.id,v.title,shortDate(v.rec)+' · '+v.note,rerender)});
+      box.appendChild(vl);
+      if(day.phase===0){
+        var h2=el('p','h','Setup before December 1');h2.style.marginTop='14px';box.appendChild(h2);
+        var ul=el('ul');
+        [['handle','Pick one handle and claim it on TikTok, Instagram and YouTube'],['bio','Write the bio and the line you will say in most videos'],['club','Get written approval from The Reserve before filming on their courts'],['gear','Get a tall tripod or fence mount and a clip-on microphone'],['ok','Ask your regular playing partners if you can film matches'],['poster','Set up the auto-poster on your laptop, or plan to post by hand']].forEach(function(r){checkRow(ul,'agenda:setup',r[0],r[1],'',null)});
+        box.appendChild(ul);
+      }
+      su.appendChild(box);
+    }else su.hidden=true;
+
+    var list=$('list'); list.textContent='';
+    var items=day.items.filter(visible), placedNow=false, live=[], next=null;
+    function nowLine(){
+      var li=el('li','nowline');li.setAttribute('aria-label','Current time');
+      li.appendChild(el('span','lbl','Now'));li.appendChild(el('span','ball'));
+      var bar=el('span','bar');bar.appendChild(el('span','',clock(nowMin)));li.appendChild(bar);
+      list.appendChild(li);placedNow=true;
+    }
+    items.forEach(function(it){
+      var endAt=it.e!=null?it.e:it.s+15;
+      var isLive=isToday&&nowMin>=it.s&&nowMin<endAt, isPast=isToday&&nowMin>=endAt;
+      if(isToday&&!placedNow&&it.s>nowMin)nowLine();
+      if(isLive)live.push(it);
+      if(isToday&&!next&&it.s>nowMin)next=it;
+      var li=el('li','row'+(isLive?' live':'')+(isPast?' past':'')+(isDone(it)?' done':'')+(open[it.id]?' open':''));
+      li.style.setProperty('--c','var(--'+it.cat+')');
+      li.appendChild(timeCell(it));
+      li.appendChild(el('span','pin'));
+      var blk=el('div','blk'),hd=el('div','hd');
+      var tap=el('button','tap');tap.type='button';tap.id='t-'+it.id;
+      tap.setAttribute('aria-expanded',open[it.id]?'true':'false');tap.setAttribute('aria-controls','d-'+it.id);
+      tap.appendChild(el('span','cat',CATS[it.cat]));
+      tap.appendChild(el('span','ti',it.title));
+      if(it.note)tap.appendChild(el('span','nt',it.note));
+      if(it.tags&&it.tags.length){var tg=el('span','tags');it.tags.forEach(function(t){tg.appendChild(el('span','tag',t))});tap.appendChild(tg)}
+      var hint=el('span','hint');hint.appendChild(el('span','chev','›'));hint.appendChild(el('span','hl',it.dl||'Details'));tap.appendChild(hint);
+      hd.appendChild(tap);
+      var cb=el('input');cb.type='checkbox';cb.id='c-'+it.id;cb.checked=isDone(it);cb.setAttribute('aria-label','Done: '+it.title);
+      cb.addEventListener('change',function(){
+        var kk=it.g?GK:k,cur=store.get(kk)||[],i=cur.indexOf(it.id);
+        if(cb.checked&&i<0)cur.push(it.id);if(!cb.checked&&i>-1)cur.splice(i,1);
+        store.set(kk,cur);
+        if(it.g){rerender();return}
+        li.classList.toggle('done',cb.checked);progress(items,isDone);
+      });
+      hd.appendChild(cb);blk.appendChild(hd);
+      var body=detailBody(it);body.hidden=!open[it.id];blk.appendChild(body);
+      tap.addEventListener('click',function(){
+        open[it.id]=!open[it.id];
+        body.hidden=!open[it.id];li.classList.toggle('open',!!open[it.id]);
+        tap.setAttribute('aria-expanded',open[it.id]?'true':'false');
+      });
+      li.appendChild(blk);list.appendChild(li);
+    });
+    if(isToday&&!placedNow&&items.length)nowLine();
+    if(!items.length)list.appendChild(el('li','empty',filter==='con'?'No content tasks on this day.':'Nothing here.'));
+    progress(items,isDone);
+
+    var nc=$('nowcard'); nc.textContent='';
+    if(isToday&&items.length){
+      nc.hidden=false;
+      nc.appendChild(el('div','k','Right now · '+clock(nowMin)));
+      nc.appendChild(el('div','v',live.length?live.map(function(x){return x.title}).join(' + '):(next?'Open time':'Day is done')));
+      if(next){var mins=next.s-nowMin,h=Math.floor(mins/60),mm=mins%60;nc.appendChild(el('div','n','Next: '+next.title+' at '+clock(next.s)+', in '+(h?h+' h ':'')+mm+' min'))}
+      else nc.appendChild(el('div','n','Up at 7:40 am tomorrow.'));
+    }else nc.hidden=true;
+  }
+
+  function progress(items,isDone){
+    var n=items.filter(isDone).length;
+    var p=$('progress');p.textContent='';
+    var a=el('span');a.appendChild(el('b','',n+' of '+items.length));a.appendChild(document.createTextNode(' done'));
+    p.appendChild(a);p.appendChild(el('span','','Tap a task for details'));
+  }
+
+  $('prev').addEventListener('click',function(){shift(-1)});
+  $('next').addEventListener('click',function(){shift(1)});
+  $('today').addEventListener('click',function(){setView(new Date())});
+  $('pick').addEventListener('change',function(e){var v=e.target.value.split('-');if(v.length===3)setView(new Date(+v[0],+v[1]-1,+v[2]))});
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){
+    b.addEventListener('click',function(){filter=b.getAttribute('data-f');Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()});
+  });
+  document.addEventListener('keydown',function(e){if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')shift(-1);if(e.key==='ArrowRight')shift(1)});
+
+  // Keep the now marker current; open tasks stay open across the refresh.
+  setInterval(function(){
+    if(!sameDay(view,new Date()))return;
+    var y=window.scrollY;render();window.scrollTo(0,y);
+  },60000);
+
+  render();
+})();
+</script>
+</body>
+</html>
