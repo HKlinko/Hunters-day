@@ -53,7 +53,28 @@ button{cursor:pointer}
 .wk[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--selink)}
 .wk[aria-pressed="true"] b{color:var(--selink);opacity:.75}
 .wk.today::after{content:"";position:absolute;top:4px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--ball);border:1px solid var(--ballink)}
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.menu{flex:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.menu span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px}
+.tabname{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.side{position:fixed;z-index:30;top:0;bottom:0;left:0;width:min(290px,84vw);background:var(--card);border-right:1px solid var(--line);padding:14px 12px;display:flex;flex-direction:column;gap:4px;transform:translateX(-102%);visibility:hidden;transition:transform .2s ease,visibility .2s;overflow-y:auto}
+.side.open{transform:none;visibility:visible}
+.scrim{position:fixed;inset:0;z-index:25;background:rgba(8,18,30,.5)}
+.sh{display:flex;align-items:center;justify-content:space-between;font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:.03em;margin:2px 4px 10px}
+.x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:22px;line-height:1}
+.nv{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;border:1px solid transparent;text-decoration:none;color:var(--ink);font-weight:600;font-size:16px}
+.nv .ct{margin-left:auto;color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap}
+.nv[aria-current="page"]{background:var(--paper);border-color:var(--line)}
+.sf{margin-top:auto;padding:12px 6px 4px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px}
+.sf input{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 8px;font-size:15px;color:var(--ink);width:100%}
+.sech{font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.sech:first-child{margin-top:0}
+.ref{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:10px 11px;margin-bottom:8px}
+.ref .rt{font-weight:600;font-size:16px;line-height:1.25}
+.ref .rsb{color:var(--muted);font-size:13.5px;margin-top:2px}
+.ref .tap>.hint{margin-top:6px}
+.ref.istoday{box-shadow:0 0 0 1px var(--c);border-color:var(--c)}
+
 .btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px}
 .jump{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .jump input{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 6px;font-size:13px;color:var(--ink)}
@@ -106,7 +127,7 @@ main{padding:14px 0 40px}
 .tap>.tags{display:flex}
 .tap>.hint{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:13px;font-weight:600;color:var(--c)}
 .chev{display:inline-block;font-size:19px;line-height:.8;transition:transform .15s}
-.row.open .chev{transform:rotate(90deg)}
+.row.open .chev,.ref.open .chev{transform:rotate(90deg)}
 .cat{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 .ti{font-weight:600;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .nt{color:var(--muted);font-size:13.5px;margin-top:2px}
@@ -126,30 +147,35 @@ input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-colo
 .nowline .ball{justify-self:center;width:18px;height:18px;border-radius:50%;background:var(--ball);border:2px solid var(--ballink);z-index:2;position:relative}
 .nowline .bar{height:2px;background:var(--ink);border-radius:2px;display:flex;align-items:center}
 .nowline .bar span{margin-left:auto;background:var(--paper);padding-left:8px;font-family:var(--display);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
-.empty{color:var(--muted);padding:20px 0;text-align:center}
+.empty{color:var(--muted);padding:14px 0;text-align:center}
+.list.none::before{display:none}
 .foot{margin-top:18px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:6px}
 [hidden]{display:none!important}
 @media (max-width:380px){.dow{font-size:34px}.seg button{padding:6px 8px}.row,.nowline{grid-template-columns:64px 18px minmax(0,1fr)}.list::before{left:72px}.time .a{font-size:18px}}
 @media (prefers-reduced-motion:no-preference){.nowline .ball{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:scale(1.14)}}}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+@media (min-width:1000px){body{padding-left:290px}.side{transform:none;visibility:visible;width:290px}.scrim{display:none!important}.menu,.x{display:none}}
 </style>
 </head>
 <body>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="Sections">
+  <div class="sh"><span>Hunter's Day</span><button class="x" id="closeSide" aria-label="Close menu">&times;</button></div>
+  <div id="navlist"></div>
+  <div class="sf"><label for="pick">Go to a date</label><input type="date" id="pick"><span>Every section follows the date you pick.</span></div>
+</nav>
 <header class="top"><div class="wrap">
+  <div class="bar">
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="side"><span></span><span></span><span></span></button>
+    <div class="tabname" id="tabname"></div>
+    <button class="btn" id="today">Today</button>
+  </div>
   <div class="daterow">
     <button class="nav" id="prev" aria-label="Previous day">&#8249;</button>
     <div class="datebox"><div class="dow" id="dow"></div><div class="dfull" id="dfull"></div></div>
     <button class="nav" id="next" aria-label="Next day">&#8250;</button>
   </div>
   <div class="week" id="week"></div>
-  <div class="tools">
-    <button class="btn" id="today">Today</button>
-    <label class="jump" for="pick">Go to <input type="date" id="pick"></label>
-    <div class="seg" role="group" aria-label="Show">
-      <button data-f="all" aria-pressed="true">All</button>
-      <button data-f="ess" aria-pressed="false">Essentials</button>
-      <button data-f="con" aria-pressed="false">Content</button>
-    </div>
-  </div>
 </div></header>
 
 <main class="wrap">
@@ -157,8 +183,10 @@ input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-colo
   <section class="nowcard" id="nowcard" hidden></section>
   <details class="panel" id="month"></details>
   <section class="panel setup" id="setup" hidden></section>
+  <h2 class="sech" id="listhead" hidden></h2>
   <div class="progress" id="progress"></div>
   <ol class="list" id="list"></ol>
+  <section id="refs" hidden></section>
   <div class="foot">
     <div>Ticks are saved on this device only. Blocks tagged "time varies" are placeholders; your real window may differ.</div>
     <div>Full detail: <a href="https://claude.ai/artifact/Gr6TUU3nBsYv24NxSuiuUS">Daily Essentials</a> and <a href="https://claude.ai/artifact/1kiMzX3ot6F5AxGbQDbJDS">The Nico the Lefty Playbook</a>.</div>
@@ -301,6 +329,48 @@ function pick(arr,d){return arr.length?arr[dayIndex(d)%arr.length]:''}
 function isLastSunday(d){var n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7);return n.getMonth()!==d.getMonth()}
 function clock(min){var h=Math.floor(min/60),m=min%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+(m<10?'0':'')+m+' '+ap}
 
+function postsFor(d){var ph=phaseFor(d),w=d.getDay(),n=ym(d);if(!ph)return null;var noon=NOON[w];if(w===0&&n>=202701)noon='gear';var eve=ph===3?EVE3[w]:(ph===2?EVE2[w]:null);return {noon:noon,eve:eve||null}}
+function shortD(x){return DN[x.getDay()]+' '+MN[x.getMonth()]+' '+x.getDate()}
+
+/* Reference cards for each section tab */
+function refsFor(tab,d){
+  var w=d.getDay(), ph=phaseFor(d), out=[];
+  function card(title,sub,sec,today){out.push({title:title,sub:sub,sec:sec,today:!!today})}
+  if(tab==='nutrition'){
+    card('Daily targets and rules','Protein, spacing, and what is off the menu',[S('Targets',[L('Protein: about 115 to 163 g a day'),L('20 to 40 g per meal, every 3 to 4 hours'),L('The daily total matters more than a tight window around training')]),S('Rules',[L('No chicken'),L('No microwave at work'),L('No meal prep: anything beyond opening a package is bought ready-made')]),S('Daily shape',[L('7:45 am','breakfast at home'),L('Noon','lunch from a drive-thru or a cooler bag'),L('3:00 to 4:00 pm','snack after the gym, or before play on Tue and Thu'),L('After evening play','ready-made dinner'),L('Before bed','cottage cheese or Greek yogurt if the day is short')])]);
+    card('Breakfast','5 options, under 5 minutes each',[S('Options',BREAKFAST),P('Target','20 to 40 g of protein.')]);
+    card('Lunch: drive-thru','6 orders on the way home',[S('Orders',DRIVETHRU),P('Note',"Numbers come from dietitian roundups. Confirm them in each chain's app.")]);
+    card('Lunch and snack: cooler bag','No heat needed',[S('Options',COOLER)]);
+    card('Dinner','Factor meals, frozen bowls, or a drive-thru order',DINNER_SEC);
+    card('Training days','Refuel, fluids and after play',[S('When two sessions are under 4 hours apart',[L('That is Monday, and any Wednesday or Friday you lift, train and play'),L('About 65 g of carbohydrate plus 16 to 33 g of protein per hour between them')]),S('Fluids',[L('Keep fluid loss under 2% of body weight'),L('Weigh before and after to find your sweat rate'),L('Sodium helps you hold fluid')]),S('After play',[L('Chocolate milk in the car'),L('Then a ready-made dinner at home')])],w===1);
+  }
+  if(tab==='fitness'){
+    [1,3,5].forEach(function(k){card(DOWL[k]+': '+GYM[k].name,'1:15 pm, about 50 minutes, '+GYM[k].lifts.length+' exercises',[S('Lifts, in order',GYM[k].lifts,true)],w===k)});
+    card('Gym rules','Effort, rest, progression',[S('Rules',GYM_RULES),P('Why three days','Each muscle gets two sessions a week: upper body on Monday and Friday, legs on Wednesday and Friday. Monday is upper body to keep leg work away from 5:00 pm play.')]);
+    card('Nightly stretch','10:00 pm, about 18 minutes, 11 stretches',[S('Routine, in order',STRETCH,true),P('Short on time','Lines 1, 2, 4, 10 and 11.'),P('Note','Static stretching stays at night. Before play, use leg swings, lunges and shuffles.')]);
+    card('Sleep and recovery','Lights out 10:40 pm, up 7:40 am',[S('Schedule',[L('Lights out 10:40 pm, up 7:40 am, weekends too'),L('Days off: sleep to 8:40 or 9:40 only as catch-up'),L('Floor: asleep by 12:40 am at the very latest'),L('Tuesday and Thursday play ends by 8:40 pm, 9:40 at the latest')]),S('The TV stays on',[L('Wear an eye mask'),L('Picture off with sound on if your TV allows it; otherwise dim and warm'),L('Volume low and constant, with volume leveling on')]),S('Other levers',[L('Warm shower between 8:40 and 9:40 pm','104 to 109 F, about 10 minutes'),L('Naps under 30 minutes, between 1:00 and 4:00 pm'),L('No caffeine, alcohol or heavy meals close to bedtime')])]);
+  }
+  if(tab==='skills'){
+    card('Wednesday: kitchen day','With your partner, 60 minutes, 6 drills',[S('Drills, in order',SKILLS[3].drills,true)],w===3);
+    card('Friday: full-court day','60 minutes, 7 drills',[S('Drills, in order',SKILLS[5].drills,true)],w===5);
+    card('Saturday: ball machine focus day','60 to 90 minutes',[S('Session plan',MACHINE,true),S('Rules',[L('Pick two Focus menu items marked M each week'),L('An item comes off your list when you hold 70% across two weeks')])],w===6);
+    card('Sunday: wildcard','Off, or 60 minutes',[S('Options',SUNDAY)],w===0);
+    card('Monday, Tuesday, Thursday: play','2 hours each',[P('In games','Pick one drilled shot and force it.'),S("Men's doubles",MENS),S('Mixed doubles',MIXED),S('Timing',[L('Monday: 5:00 to 7:00 pm'),L('Tuesday and Thursday: window varies; end by 8:40 pm, 9:40 at the latest')])],w===1||w===2||w===4);
+    card('Practice rules','What makes a session count',[S('Rules',SKILL_RULES.concat([L('Limit a focus session to one or two shots'),L('Use drilled shots in games, or they do not stick')]))]);
+  }
+  if(tab==='content'){
+    var off=(w+6)%7, rows=[];
+    for(var i=0;i<7;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off+i),pf=postsFor(x);rows.push(L(shortD(x),pf?PILLAR[pf.noon].name+(pf.eve?' + '+PILLAR[pf.eve].name:''):'no post yet'))}
+    card("This week's posts",ph?PHASE_NAME[ph]:'Posting starts Tue Dec 1',[S('Monday to Sunday',rows)],true);
+    card('Weekly filming rhythm','Solo by default; Wednesday is the helper day',[S('When you film',[L('Monday to Friday','drive-home video, parked, on your own'),L('Monday, Tuesday, Thursday','tripod behind the baseline at play; no one runs it'),L('Wednesday',"Coach's eye tips with your partner, plus anything that needs two people"),L('Friday','one solo tip off a drop feed'),L('Saturday','the solo drill, then life-thread clips')]),S('When you edit',[L('Thursday','30 minutes pulling the best rallies'),L('Sunday','90 minutes editing and scheduling, 15 minutes on the numbers')])]);
+    card('The pillars','What each kind of post is',[S('Pillars',['rally','coach','drive','opinion','gear','machine','reply','debate'].map(function(k){return L(PILLAR[k].name,'','',PILLAR[k].how)}).concat([L('Life thread','','','Rotates weekly: a full day, a girlfriend bit or solo day-off routine, gym and food.')]))]);
+    card('Editing and captions','Rules for every short',[S('Editing',EDIT_RULES),S('Caption',CAPTION)]);
+    card('Rules that keep it going','From the playbook',[S('Rules',[L('Any post at 3 times your median gets remade twice within 7 days'),L('A pillar under your median for 8 straight weeks gets cut or changed'),L('Never miss two days in a row; post a spare drive-home video instead')]),S('At work',[L('Written approval from The Reserve before filming on their courts'),L('Never show or describe a member in a way they could be recognized')])]);
+  }
+  return out;
+}
+var DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
 function postItem(id,s,pk,d,second){
   var p=PILLAR[pk], note=p.how, sec=[], hook='';
   if(pk==='life'){var lf=LIFE[Math.floor(dayIndex(d)/7)%LIFE.length];note=lf.t+'.';hook=lf.h}
@@ -376,9 +446,8 @@ function buildDay(d){
 
   // Content: posting and Sunday admin
   if(ph){
-    var noon=NOON[w]; if(w===0&&n>=202701)noon='gear';
+    var pf=postsFor(d), noon=pf.noon, eve=pf.eve;
     add(postItem('post1',T(12,0),noon,d,false));
-    var eve=ph===3?EVE3[w]:(ph===2?EVE2[w]:null);
     if(eve)add(postItem('post2',T(19,0),eve,d,true));
     glance.push(['content','Post: '+PILLAR[noon].name+(eve?' + '+PILLAR[eve].name:'')]);
     var storyDay=ph>1||w===1||w===3||w===5||w===6;
@@ -414,13 +483,14 @@ function buildDay(d){
   return {items:it,glance:glance,phase:ph};
 }
 
-if(typeof module!=='undefined')module.exports={buildDay:buildDay,phaseFor:phaseFor,clock:clock,PRE:PRE,PRE_EDIT:PRE_EDIT};
+if(typeof module!=='undefined')module.exports={buildDay:buildDay,phaseFor:phaseFor,clock:clock,PRE:PRE,PRE_EDIT:PRE_EDIT,refsFor:refsFor};
 
 /* ---------- Page ---------- */
 if(typeof document!=='undefined')(function(){
   var DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var TABS=[{id:'day',label:'Full day',cat:null},{id:'nutrition',label:'Nutrition',cat:'food'},{id:'fitness',label:'Fitness',cat:'body'},{id:'skills',label:'Skills training',cat:'pb'},{id:'content',label:'Content creation',cat:'content'}];
   var mem={};
   var store={
     get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]||null)}catch(e){return mem[k]||null}},
@@ -431,12 +501,36 @@ if(typeof document!=='undefined')(function(){
   function sameDay(a,b){return key(a)===key(b)}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function $(id){return document.getElementById(id)}
+  function tabById(id){for(var i=0;i<TABS.length;i++)if(TABS[i].id===id)return TABS[i];return null}
+  function tabFromHash(){var h='';try{h=(location.hash||'').replace('#','')}catch(e){}return tabById(h)?h:'day'}
 
   var view=new Date(); view.setHours(0,0,0,0);
-  var filter='all', open={};
+  var tab=tabFromHash(), open={}, openRef={};
 
   function setView(d){view=new Date(d.getFullYear(),d.getMonth(),d.getDate());open={};render();window.scrollTo(0,0)}
   function shift(n){setView(new Date(view.getFullYear(),view.getMonth(),view.getDate()+n))}
+  function setTab(id){if(!tabById(id))id='day';tab=id;closeSide();try{if(location.hash.replace('#','')!==id)location.hash=id}catch(e){}render();window.scrollTo(0,0)}
+
+  /* Sidebar */
+  function openSide(){$('side').classList.add('open');$('scrim').hidden=false;$('menu').setAttribute('aria-expanded','true');var f=$('side').querySelector('.nv');if(f)f.focus()}
+  function closeSide(){$('side').classList.remove('open');$('scrim').hidden=true;$('menu').setAttribute('aria-expanded','false')}
+
+  function renderNav(day){
+    var nl=$('navlist'); nl.textContent='';
+    TABS.forEach(function(t){
+      var a=el('a','nv'); a.href='#'+t.id; a.id='nav-'+t.id;
+      if(t.id===tab)a.setAttribute('aria-current','page');
+      var dot=el('span','dot'); dot.style.setProperty('--c',t.cat?'var(--'+t.cat+')':'var(--ink)'); a.appendChild(dot);
+      a.appendChild(el('span','',t.label));
+      var n=t.cat?day.items.filter(function(x){return x.cat===t.cat}).length:day.items.length;
+      a.appendChild(el('span','ct',n+(n===1?' task':' tasks')));
+      a.addEventListener('click',function(e){e.preventDefault();setTab(t.id)});
+      nl.appendChild(a);
+    });
+    var cur=tabById(tab), tn=$('tabname'); tn.textContent='';
+    var d2=el('span','dot'); d2.style.setProperty('--c',cur.cat?'var(--'+cur.cat+')':'var(--ink)'); tn.appendChild(d2);
+    tn.appendChild(el('span','',cur.label));
+  }
 
   function renderHeader(){
     var now=new Date();
@@ -467,9 +561,9 @@ if(typeof document!=='undefined')(function(){
     return t;
   }
 
-  function detailBody(it){
-    var box=el('div','det'); box.id='d-'+it.id;
-    (it.sec||[]).forEach(function(sec){
+  function detailBody(sections,id){
+    var box=el('div','det'); box.id=id;
+    (sections||[]).forEach(function(sec){
       var g=el('div','grp');
       g.appendChild(el('h4','',sec.h));
       if(sec.p){g.appendChild(el('p','',sec.p))}
@@ -489,26 +583,28 @@ if(typeof document!=='undefined')(function(){
     return box;
   }
 
-  function visible(it){return filter==='all'||(filter==='con'?it.cat==='content':it.cat!=='content')}
-
   function render(){
     renderHeader();
     var now=new Date(), isToday=sameDay(view,now), nowMin=now.getHours()*60+now.getMinutes();
     var day=buildDay(view), k='agenda:'+key(view), GK='agenda:launch';
+    var cur=tabById(tab), isDay=tab==='day';
     function isDone(it){var arr=store.get(it.g?GK:k)||[];return arr.indexOf(it.id)>-1}
     function rerender(){var y=window.scrollY;render();window.scrollTo(0,y)}
+    renderNav(day);
 
-    var g=$('glance'); g.textContent='';
-    day.glance.forEach(function(x){var li=el('li');var dot=el('span','dot');dot.style.setProperty('--c','var(--'+x[0]+')');li.appendChild(dot);li.appendChild(document.createTextNode(x[1]));g.appendChild(li)});
+    // Glance (full day only)
+    var g=$('glance'); g.textContent=''; g.hidden=!isDay;
+    if(isDay)day.glance.forEach(function(x){var li=el('li');var dot=el('span','dot');dot.style.setProperty('--c','var(--'+x[0]+')');li.appendChild(dot);li.appendChild(document.createTextNode(x[1]));g.appendChild(li)});
 
+    // Month panel (full day and content)
     var m=$('month'), md=MONTHS[view.getFullYear()*100+view.getMonth()+1];
-    m.textContent='';
+    m.textContent=''; m.hidden=!(isDay||tab==='content');
     var sum=el('summary');
     sum.appendChild(el('span','lab',MONL[view.getMonth()]));
     if(day.phase===0){
       sum.appendChild(el('span','ttl','Posting starts Tuesday, December 1'));
       m.appendChild(sum);
-      var inn0=el('div','in'); inn0.appendChild(el('p','','Until then, the content tasks are the 6 videos to record and edit so the first week is ready to post.')); m.appendChild(inn0);
+      var inn0=el('div','in'); inn0.appendChild(el('p','','Until then, the content tasks are the 6 videos to record and edit so the first week is ready to post. The full checklist is under Content creation in the menu.')); m.appendChild(inn0);
     }else{
       sum.appendChild(el('span','ttl',md?md[0]:'Keep the weekly mix going'));
       sum.appendChild(el('span','more','details'));
@@ -520,16 +616,17 @@ if(typeof document!=='undefined')(function(){
       m.appendChild(inn);
     }
 
+    // Launch and setup lists (full day and content)
     var su=$('setup'); su.textContent='';
     var ldone=store.get(GK)||[], lall=PRE.concat(PRE_EDIT), lleft=lall.filter(function(v){return ldone.indexOf(v.id)<0}).length;
     var showLaunch=day.phase===0||(view.getFullYear()===2026&&view.getMonth()===11&&view.getDate()<=6&&lleft>0);
-    if(showLaunch&&filter!=='ess'){
+    if(showLaunch&&tab==='content'){
       su.hidden=false;
       var box=el('div','in'); box.style.paddingTop='12px';
       function checkRow(ul,storeKey,id,main,sub,after){
         var cur0=store.get(storeKey)||[];
         var li=el('li'),lab=el('label'),cb=el('input');cb.type='checkbox';cb.id='s-'+id;cb.checked=cur0.indexOf(id)>-1;
-        cb.addEventListener('change',function(){var cur=store.get(storeKey)||[];var i=cur.indexOf(id);if(cb.checked&&i<0)cur.push(id);if(!cb.checked&&i>-1)cur.splice(i,1);store.set(storeKey,cur);if(after)after()});
+        cb.addEventListener('change',function(){var c2=store.get(storeKey)||[];var i=c2.indexOf(id);if(cb.checked&&i<0)c2.push(id);if(!cb.checked&&i>-1)c2.splice(i,1);store.set(storeKey,c2);if(after)after()});
         var tx=el('span','');tx.appendChild(el('span','rm',main));if(sub)tx.appendChild(el('span','rs',sub));
         lab.appendChild(cb);lab.appendChild(tx);li.appendChild(lab);ul.appendChild(li);
       }
@@ -547,8 +644,10 @@ if(typeof document!=='undefined')(function(){
       su.appendChild(box);
     }else su.hidden=true;
 
+    // Day blocks
+    var lh=$('listhead'); lh.hidden=isDay; lh.textContent=isDay?'':DOW[view.getDay()]+', '+MON[view.getMonth()]+' '+view.getDate();
     var list=$('list'); list.textContent='';
-    var items=day.items.filter(visible), placedNow=false, live=[], next=null;
+    var items=isDay?day.items:day.items.filter(function(x){return x.cat===cur.cat}), placedNow=false, live=[], next=null;
     function nowLine(){
       var li=el('li','nowline');li.setAttribute('aria-label','Current time');
       li.appendChild(el('span','lbl','Now'));li.appendChild(el('span','ball'));
@@ -576,14 +675,14 @@ if(typeof document!=='undefined')(function(){
       hd.appendChild(tap);
       var cb=el('input');cb.type='checkbox';cb.id='c-'+it.id;cb.checked=isDone(it);cb.setAttribute('aria-label','Done: '+it.title);
       cb.addEventListener('change',function(){
-        var kk=it.g?GK:k,cur=store.get(kk)||[],i=cur.indexOf(it.id);
-        if(cb.checked&&i<0)cur.push(it.id);if(!cb.checked&&i>-1)cur.splice(i,1);
-        store.set(kk,cur);
+        var kk=it.g?GK:k,c2=store.get(kk)||[],i=c2.indexOf(it.id);
+        if(cb.checked&&i<0)c2.push(it.id);if(!cb.checked&&i>-1)c2.splice(i,1);
+        store.set(kk,c2);
         if(it.g){rerender();return}
         li.classList.toggle('done',cb.checked);progress(items,isDone);
       });
       hd.appendChild(cb);blk.appendChild(hd);
-      var body=detailBody(it);body.hidden=!open[it.id];blk.appendChild(body);
+      var body=detailBody(it.sec,'d-'+it.id);body.hidden=!open[it.id];blk.appendChild(body);
       tap.addEventListener('click',function(){
         open[it.id]=!open[it.id];
         body.hidden=!open[it.id];li.classList.toggle('open',!!open[it.id]);
@@ -592,17 +691,42 @@ if(typeof document!=='undefined')(function(){
       li.appendChild(blk);list.appendChild(li);
     });
     if(isToday&&!placedNow&&items.length)nowLine();
-    if(!items.length)list.appendChild(el('li','empty',filter==='con'?'No content tasks on this day.':'Nothing here.'));
+    list.classList.toggle('none',!items.length);
+    if(!items.length)list.appendChild(el('li','empty','No '+cur.label.toLowerCase()+' tasks on this day.'));
     progress(items,isDone);
 
+    // Now card (full day only)
     var nc=$('nowcard'); nc.textContent='';
-    if(isToday&&items.length){
+    if(isDay&&isToday&&items.length){
       nc.hidden=false;
       nc.appendChild(el('div','k','Right now · '+clock(nowMin)));
       nc.appendChild(el('div','v',live.length?live.map(function(x){return x.title}).join(' + '):(next?'Open time':'Day is done')));
       if(next){var mins=next.s-nowMin,h=Math.floor(mins/60),mm=mins%60;nc.appendChild(el('div','n','Next: '+next.title+' at '+clock(next.s)+', in '+(h?h+' h ':'')+mm+' min'))}
       else nc.appendChild(el('div','n','Up at 7:40 am tomorrow.'));
     }else nc.hidden=true;
+
+    // Reference cards (section tabs only)
+    var rf=$('refs'); rf.textContent=''; rf.hidden=isDay;
+    if(!isDay){
+      rf.appendChild(el('h2','sech','The plan'));
+      refsFor(tab,view).forEach(function(c,i){
+        var id=tab+'-'+i, card=el('div','ref'+(openRef[id]?' open':'')+(c.today?' istoday':''));
+        card.style.setProperty('--c','var(--'+cur.cat+')');
+        var tap=el('button','tap');tap.type='button';tap.id='r-'+id;
+        tap.setAttribute('aria-expanded',openRef[id]?'true':'false');tap.setAttribute('aria-controls','rd-'+id);
+        tap.appendChild(el('span','rt',c.title));
+        tap.appendChild(el('span','rsb',c.sub));
+        if(c.today&&tab!=='content'){var tg=el('span','tags');tg.appendChild(el('span','tag','this day'));tap.appendChild(tg)}
+        var hint=el('span','hint');hint.appendChild(el('span','chev','›'));hint.appendChild(el('span','hl','Open'));tap.appendChild(hint);
+        card.appendChild(tap);
+        var body=detailBody(c.sec,'rd-'+id);body.hidden=!openRef[id];card.appendChild(body);
+        tap.addEventListener('click',function(){
+          openRef[id]=!openRef[id];body.hidden=!openRef[id];card.classList.toggle('open',!!openRef[id]);
+          tap.setAttribute('aria-expanded',openRef[id]?'true':'false');
+        });
+        rf.appendChild(card);
+      });
+    }
   }
 
   function progress(items,isDone){
@@ -612,14 +736,19 @@ if(typeof document!=='undefined')(function(){
     p.appendChild(a);p.appendChild(el('span','','Tap a task for details'));
   }
 
+  $('menu').addEventListener('click',openSide);
+  $('closeSide').addEventListener('click',closeSide);
+  $('scrim').addEventListener('click',closeSide);
   $('prev').addEventListener('click',function(){shift(-1)});
   $('next').addEventListener('click',function(){shift(1)});
   $('today').addEventListener('click',function(){setView(new Date())});
-  $('pick').addEventListener('change',function(e){var v=e.target.value.split('-');if(v.length===3)setView(new Date(+v[0],+v[1]-1,+v[2]))});
-  Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){
-    b.addEventListener('click',function(){filter=b.getAttribute('data-f');Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()});
+  $('pick').addEventListener('change',function(e){var v=e.target.value.split('-');if(v.length===3){closeSide();setView(new Date(+v[0],+v[1]-1,+v[2]))}});
+  window.addEventListener('hashchange',function(){var t=tabFromHash();if(t!==tab){tab=t;closeSide();render();window.scrollTo(0,0)}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){closeSide();return}
+    if(e.target&&e.target.tagName==='INPUT')return;
+    if(e.key==='ArrowLeft')shift(-1);if(e.key==='ArrowRight')shift(1);
   });
-  document.addEventListener('keydown',function(e){if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')shift(-1);if(e.key==='ArrowRight')shift(1)});
 
   // Keep the now marker current; open tasks stay open across the refresh.
   setInterval(function(){
