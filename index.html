@@ -67,6 +67,17 @@ button{cursor:pointer}
 .nv[aria-current="page"]{background:var(--paper);border-color:var(--line)}
 .sf{margin-top:auto;padding:12px 6px 4px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px}
 .sf input{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 8px;font-size:15px;color:var(--ink);width:100%}
+.inj{border:1px solid var(--line);border-left:5px solid var(--body);background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.inj.due{border-color:var(--body);box-shadow:0 0 0 1px var(--body)}
+.inj .k{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--body)}
+.inj .v{font-weight:600;font-size:17px;margin-top:2px}
+.inj .n{color:var(--muted);font-size:13.5px;margin-top:2px}
+.inj .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pbtn{border:0;background:var(--sel);color:var(--selink);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
+.inj details{margin-top:10px;font-size:13.5px}
+.inj summary{cursor:pointer;color:var(--muted);font-weight:600}
+.inj .rowf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.inj input{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 8px;font-size:15px;color:var(--ink);max-width:100%}
 .sech{font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
 .sech:first-child{margin-top:0}
 .ref{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:10px 11px;margin-bottom:8px}
@@ -181,6 +192,7 @@ input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-colo
 <main class="wrap">
   <ul class="glance" id="glance"></ul>
   <section class="nowcard" id="nowcard" hidden></section>
+  <section class="inj" id="injcard" hidden></section>
   <details class="panel" id="month"></details>
   <section class="panel setup" id="setup" hidden></section>
   <h2 class="sech" id="listhead" hidden></h2>
@@ -588,8 +600,32 @@ if(typeof document!=='undefined')(function(){
     var now=new Date(), isToday=sameDay(view,now), nowMin=now.getHours()*60+now.getMinutes();
     var day=buildDay(view), k='agenda:'+key(view), GK='agenda:launch';
     var cur=tabById(tab), isDay=tab==='day';
-    function isDone(it){var arr=store.get(it.g?GK:k)||[];return arr.indexOf(it.id)>-1}
+    function isDone(it){if(it.inj)return it.inj==='log';var arr=store.get(it.g?GK:k)||[];return arr.indexOf(it.id)>-1}
     function rerender(){var y=window.scrollY;render();window.scrollTo(0,y)}
+
+    // Injection timer: 5 days from each logged time, kept on this device
+    var IK='agenda:inj', ilog=((store.get(IK)||{}).log||[]).slice().sort(function(a,b){return a-b});
+    var ilast=ilog.length?ilog[ilog.length-1]:null, idue=null, dueDay=null, overdueDays=0;
+    if(ilast!=null){
+      idue=new Date(ilast);idue.setDate(idue.getDate()+5);
+      dueDay=new Date(idue.getFullYear(),idue.getMonth(),idue.getDate());
+      overdueDays=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-dueDay)/864e5);
+    }
+    function fmtTS(x){x=new Date(x);return shortD(x)+', '+clock(x.getHours()*60+x.getMinutes())}
+    function injSave(a){store.set(IK,{log:a.slice(-40)})}
+    function injAdd(ts){var a=((store.get(IK)||{}).log||[]).slice();if(a.length&&Math.abs(ts-a[a.length-1])<60000)return;a.push(ts);a.sort(function(x,y){return x-y});injSave(a);rerender()}
+    function injRemove(ts){injSave(((store.get(IK)||{}).log||[]).filter(function(x){return x!==ts}));rerender()}
+    ilog.forEach(function(ts){
+      var t=new Date(ts),m0=t.getHours()*60+t.getMinutes();
+      if(sameDay(t,view))day.items.push({id:'inj-'+ts,inj:'log',ts:ts,s:m0,title:'Injection',cat:'body',note:'Logged at '+clock(m0)+'.',tags:['done'],dl:'Timer',sec:[P('Logged',fmtTS(ts)+'.'),P('Next',ts===ilast?'Five days later: '+fmtTS(idue)+', with your shower.':'A later one has been logged since.'),P('Logged by mistake?',ts===ilast?'Untick this to remove it.':'Only the most recent log can be removed.')]});
+    });
+    if(dueDay&&(sameDay(dueDay,view)||(isToday&&overdueDays>0))){
+      var od=isToday&&overdueDays>0, si=-1;
+      day.items.forEach(function(x,i){if(x.id==='shower')si=i});
+      day.items.splice(si+1,0,{id:'inj-due',inj:'due',s:T(20,40),e:T(21,40),title:'Injection',cat:'body',note:(od?'Overdue. ':'Due this day. ')+'Do it with your shower, then tick this.',tags:[od?'overdue '+overdueDays+(overdueDays===1?' day':' days'):'5-day timer'],dl:'Timer',sec:[P('Timer','Last logged '+fmtTS(ilast)+'. Five days later is '+fmtTS(idue)+'.'),P('When you tick this','The 5-day timer restarts from that moment.'+(isToday?'':' You can only tick it on the day itself.'))]});
+      day.glance.push(['body',od?'Injection overdue':'Injection due']);
+    }
+    day.items.sort(function(a,b){return a.s-b.s});
     renderNav(day);
 
     // Glance (full day only)
@@ -674,7 +710,11 @@ if(typeof document!=='undefined')(function(){
       var hint=el('span','hint');hint.appendChild(el('span','chev','›'));hint.appendChild(el('span','hl',it.dl||'Details'));tap.appendChild(hint);
       hd.appendChild(tap);
       var cb=el('input');cb.type='checkbox';cb.id='c-'+it.id;cb.checked=isDone(it);cb.setAttribute('aria-label','Done: '+it.title);
+      if(it.inj==='due'){cb.disabled=!isToday;cb.setAttribute('aria-label','Mark injection done now')}
+      if(it.inj==='log'){cb.disabled=it.ts!==ilast;cb.setAttribute('aria-label','Remove this injection log')}
       cb.addEventListener('change',function(){
+        if(it.inj==='due'){if(cb.checked)injAdd(Date.now());return}
+        if(it.inj==='log'){if(!cb.checked)injRemove(it.ts);return}
         var kk=it.g?GK:k,c2=store.get(kk)||[],i=c2.indexOf(it.id);
         if(cb.checked&&i<0)c2.push(it.id);if(!cb.checked&&i>-1)c2.splice(i,1);
         store.set(kk,c2);
@@ -704,6 +744,36 @@ if(typeof document!=='undefined')(function(){
       if(next){var mins=next.s-nowMin,h=Math.floor(mins/60),mm=mins%60;nc.appendChild(el('div','n','Next: '+next.title+' at '+clock(next.s)+', in '+(h?h+' h ':'')+mm+' min'))}
       else nc.appendChild(el('div','n','Up at 7:40 am tomorrow.'));
     }else nc.hidden=true;
+
+    // Injection timer card (full day and fitness)
+    var ic=$('injcard'); ic.textContent=''; ic.hidden=!(isDay||tab==='fitness');
+    if(!ic.hidden){
+      ic.className='inj'+(ilast!=null&&overdueDays>=0?' due':'');
+      ic.appendChild(el('div','k','Injection timer · every 5 days'));
+      var iv,inn2;
+      if(ilast==null){iv='No injection logged yet';inn2='Tap the button when you do one. The next one then shows up in your shower block 5 days later.'}
+      else{
+        var ms=idue-now;
+        if(overdueDays>0)iv='Overdue by '+overdueDays+(overdueDays===1?' day':' days');
+        else if(overdueDays===0)iv='Due today, with your shower';
+        else iv='Next: '+shortD(idue)+', with your shower';
+        inn2='Last logged '+fmtTS(ilast)+'.';
+        if(ms>0){var dd=Math.floor(ms/864e5),hh=Math.floor((ms%864e5)/36e5),mi=Math.floor((ms%36e5)/6e4);inn2+=' '+(dd?dd+' d ':'')+(dd||hh?hh+' h':mi+' min')+' left on the timer.'}
+      }
+      ic.appendChild(el('div','v',iv));ic.appendChild(el('div','n',inn2));
+      var acts=el('div','acts');
+      var b1=el('button','pbtn','Mark injection done');b1.type='button';b1.id='injdone';b1.addEventListener('click',function(){injAdd(Date.now())});acts.appendChild(b1);
+      if(ilast!=null){var b2=el('button','btn','Undo last');b2.type='button';b2.id='injundo';b2.addEventListener('click',function(){injRemove(ilast)});acts.appendChild(b2)}
+      ic.appendChild(acts);
+      var dt=el('details');dt.appendChild(el('summary','','Log a different time'));
+      var rf2=el('div','rowf'),inp=el('input');inp.type='datetime-local';inp.id='injwhen';inp.setAttribute('aria-label','Injection date and time');
+      inp.value=key(now)+'T'+p2(now.getHours())+':'+p2(now.getMinutes());
+      var b3=el('button','btn','Save');b3.type='button';b3.id='injsave';
+      b3.addEventListener('click',function(){var m=/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(inp.value||'');if(!m)return;var ts=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).getTime();if(ts>Date.now()+60000)return;injAdd(ts)});
+      rf2.appendChild(inp);rf2.appendChild(b3);dt.appendChild(rf2);
+      dt.appendChild(el('div','n','For one you did earlier. Times in the future are ignored. Saved on this device only.'));
+      ic.appendChild(dt);
+    }
 
     // Reference cards (section tabs only)
     var rf=$('refs'); rf.textContent=''; rf.hidden=isDay;
