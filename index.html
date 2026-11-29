@@ -77,6 +77,7 @@ button{cursor:pointer}
 .inj details{margin-top:10px;font-size:13.5px}
 .inj summary{cursor:pointer;color:var(--muted);font-weight:600}
 .inj .rowf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.tdate{margin-top:0}
 .inj input{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 8px;font-size:15px;color:var(--ink);max-width:100%}
 .sech{font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
 .sech:first-child{margin-top:0}
@@ -383,6 +384,50 @@ function refsFor(tab,d){
 }
 var DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
+/* Tournament prep */
+var TP={zn:DK+'7-pickleball-tournament-preparation-mistakes-to-stop-now/',bag:DK+'pickleball-tournament-bag-13-essentials-to-pack/',nerves:DK+'how-to-manage-pickleball-tournament-nerves-pre-match-prep/',deakin:'https://www.ppatour.com/unlocking-longevity-in-pickleball-the-steve-deakin-approach/',rec:PB+'how-to-recover-between-matches-in-a-pickleball-tournament',bright:DK+'roll-lunge-jump-the-anna-bright-method-for-warming-up-right/',strat:DK+'pickleball-tournament-strategy-how-to-play-your-best/'};
+var S_ZN=L('Zane Navratil on tournament prep, via The Dink','',TP.zn), S_DK=L('Steve Deakin, via the PPA Tour','',TP.deakin), S_REC=L('Dr. Susie Reiner on recovery between matches','',TP.rec), S_BR=L('Anna Bright and Connor Derrickson on warming up','',TP.bright), S_NV=L('The Dink on pre-match nerves','',TP.nerves), S_ST=L('The Dink on tournament strategy','',TP.strat), S_ME=L('Your Daily Essentials plan','','https://claude.ai/artifact/Gr6TUU3nBsYv24NxSuiuUS');
+var BAG=[['paddles','2 to 3 paddles with fresh overgrips'],['grips','Spare overgrips'],['water','Your own water bottle'],['electro','Electrolyte packets'],['snacks','Snacks: jerky, fruit, protein bars, a shake in the cooler bag'],['clothes','A change of clothes for after every match'],['towels','Towels and sweatbands'],['hat','Hat and sunglasses if it is outdoors'],['shoes','Extra shoes and socks'],['balls','Balls for the warm-up'],['eraser','Paddle eraser or cleaner'],['charger','Portable charger'],['relief','A pain reliever you normally use, if any'],['milk','Chocolate milk for the drive home']];
+function tourneyCards(daysTo,matchMin){
+  var has=daysTo!=null, out=[];
+  function card(id,title,sub,sec,today){out.push({id:id,title:title,sub:sub,sec:sec,today:!!today})}
+  card('week','The week of','3 to 7 days out: taper and lock everything in',[
+    S('Training, for a Saturday event',[L('Sunday','light cardio, then stretching and mobility; get warm, not tired'),L('Monday','90 minutes to 2 hours of drilling; hit every stroke, add no new shots'),L('Tuesday','hard rec play, capped at 2 hours'),L('Wednesday','full rest; light cardio and stretching only'),L('Thursday','one short, intense session, ideally with your partner')]),
+    S('Gym',[L('About half the sets at the same weights all week'),L('No lifting the day before','my call, as a margin of safety')]),
+    S('Lock it in',[L('No new paddle, no new grip, no new shots'),L('Play some points that cost something: double-value points, tiebreakers'),L('Keep lights out at 10:40 and up at 7:40')]),
+    S('Sources',[S_ZN,S_ST,S_ME])],has&&daysTo>=3&&daysTo<=7);
+  card('two','Two days before','Hydrate, one sharp session, settle the logistics',[
+    S('Do',[L('Start electrolytes today','plain water alone is not enough'),L('One short, intense session with your partner, then stop'),L('If it is a gym day: half the sets, same weights'),L('Confirm the start time, the venue and the drive'),L('Check your gear: 2 to 3 paddles, fresh overgrips on each'),L('Eat your normal meals and hit your protein; nothing new')]),
+    S('Tonight',[L('Stretch at 10:00, lights out at 10:40'),L('Sleep is the one thing you can bank: a full 9-hour window tonight and tomorrow')]),
+    S('Sources',[S_ZN,S_ME])],has&&daysTo===2);
+  card('daybefore','The day before','Treat it as a performance day, capped at 2 hours',[
+    S('On court',[L('Full dynamic warm-up before you pick up a paddle'),L('Hit for about 30 minutes to find rhythm'),L('Then 3 to 4 games at full intensity'),L('Cap the whole session at about 2 hours'),L('No lifting today')]),
+    S('With your partner, settle four things',[L('Who you return to'),L('Your third-shot plan: drop or drive'),L('Who handles the transition zone'),L('Your kitchen pattern')]),
+    S('Sources',[S_ZN])],has&&daysTo===1);
+  card('night','The night before','Read this through, top to bottom',[
+    S('In order',[L('Eat a large, familiar meal, early in the evening','no new restaurant, nothing you have not eaten before'),L('Have electrolytes with it and keep sipping'),L('Pack the bag from the checklist below'),L('Lay out tomorrow\'s clothes'),L('Confirm the first match time and the drive; set two alarms'),L('Spend 10 minutes on the plan','Deakin watches film and builds three game plans so he can adjust mid-match'),L('Then your normal night: warm shower, stretch at 10:00, lights out at 10:40','do not force an early bedtime and do not lie awake trying')],true),
+    S('Skip tonight',[L('Alcohol and caffeine'),L('A heavy meal close to bedtime'),L('Extra drilling or a new piece of gear')]),
+    S('Game plan check',[L("Men's: the left-side forehand takes the middle"),L('Mixed: forehand takes the middle; decide the middle calls now'),L('Pick the one drilled shot you will lean on')]),
+    S('Sources',[S_ZN,S_DK,S_ME])],has&&daysTo===1);
+  var times=[];
+  if(matchMin!=null){times=[L('Arrive by '+clock(Math.max(0,matchMin-120)),'2 hours before'),L('Warm-up starts '+clock(Math.max(0,matchMin-90)),'90 minutes before'),L('Stop hitting '+clock(Math.max(0,matchMin-30)),'30 minutes before'),L('First match '+clock(matchMin))]}
+  else times=[L('Arrive at least 2 hours before your first match'),L('Start the warm-up 90 minutes before'),L('Stop hitting 30 minutes before'),L('Add your first match time above to see the clock times')];
+  card('morning','Tournament morning','Electrolytes, breakfast, arrive 2 hours early',[
+    S('On waking',[L('Electrolytes first, before you leave the house'),L('Breakfast with 20 to 40 g of protein','eat as much as you can without feeling full'),L('Nothing new: use one of your normal breakfasts')]),
+    S('Your clock',times),
+    S('Sources',[S_ZN,S_ME])],has&&daysTo===0);
+  card('warmup','The warm-up','60 minutes, finishing 30 minutes before the match',[
+    S('In order',[L('Dynamic movement','10 min','','Leg swings, deep lunges, shuffles, then a few quick jumps to wake up your legs. No long static holds.'),L('On-court hitting','20 min','','Slow dinks first, then drives and volleys, then third-shot drops.'),L('Games at full match speed','20 to 30 min','','Run the plan you settled with your partner.'),L('Stop, change into fresh clothes, find a quiet spot','30 min before')],true),
+    S('If nerves show up',[L('Box breathing: in for 4, hold 4, out for 4, hold 4'),L('Run through your first three shots in your head')]),
+    S('Sources',[S_ZN,S_BR,S_NV])],has&&daysTo===0);
+  card('between','Between matches','Cool down, eat a little, warm up again',[
+    S('After every match',[L('5 to 10 minutes of easy movement'),L('Get out of the sun and change clothes'),L('Start drinking right away, with electrolytes'),L('Eat a small amount even if you are not hungry','easy carbs plus some protein: a banana, jerky, a protein bar, a shake'),L('Sit with your legs up when you can')]),
+    S('Before the next one',[L('Repeat the full dynamic warm-up','your body stiffens quickly')]),
+    S('After the last match',[L('Chocolate milk in the car, then a normal dinner'),L('Keep drinking through the evening'),L('Normal bedtime; aim for the full window')]),
+    S('Sources',[S_ZN,S_REC,S_ME])],has&&daysTo===0);
+  return out;
+}
+
 function postItem(id,s,pk,d,second){
   var p=PILLAR[pk], note=p.how, sec=[], hook='';
   if(pk==='life'){var lf=LIFE[Math.floor(dayIndex(d)/7)%LIFE.length];note=lf.t+'.';hook=lf.h}
@@ -495,14 +540,14 @@ function buildDay(d){
   return {items:it,glance:glance,phase:ph};
 }
 
-if(typeof module!=='undefined')module.exports={buildDay:buildDay,phaseFor:phaseFor,clock:clock,PRE:PRE,PRE_EDIT:PRE_EDIT,refsFor:refsFor};
+if(typeof module!=='undefined')module.exports={buildDay:buildDay,phaseFor:phaseFor,clock:clock,PRE:PRE,PRE_EDIT:PRE_EDIT,refsFor:refsFor,tourneyCards:tourneyCards};
 
 /* ---------- Page ---------- */
 if(typeof document!=='undefined')(function(){
   var DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var TABS=[{id:'day',label:'Full day',cat:null},{id:'nutrition',label:'Nutrition',cat:'food'},{id:'fitness',label:'Fitness',cat:'body'},{id:'skills',label:'Skills training',cat:'pb'},{id:'content',label:'Content creation',cat:'content'}];
+  var TABS=[{id:'day',label:'Full day',cat:null},{id:'nutrition',label:'Nutrition',cat:'food'},{id:'fitness',label:'Fitness',cat:'body'},{id:'skills',label:'Skills training',cat:'pb'},{id:'content',label:'Content creation',cat:'content'},{id:'tournament',label:'Tournament prep',cat:null,special:true}];
   var mem={};
   var store={
     get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]||null)}catch(e){return mem[k]||null}},
@@ -532,15 +577,15 @@ if(typeof document!=='undefined')(function(){
     TABS.forEach(function(t){
       var a=el('a','nv'); a.href='#'+t.id; a.id='nav-'+t.id;
       if(t.id===tab)a.setAttribute('aria-current','page');
-      var dot=el('span','dot'); dot.style.setProperty('--c',t.cat?'var(--'+t.cat+')':'var(--ink)'); a.appendChild(dot);
+      var dot=el('span','dot'); dot.style.setProperty('--c',t.special?'var(--pb)':t.cat?'var(--'+t.cat+')':'var(--ink)'); a.appendChild(dot);
       a.appendChild(el('span','',t.label));
       var n=t.cat?day.items.filter(function(x){return x.cat===t.cat}).length:day.items.length;
-      a.appendChild(el('span','ct',n+(n===1?' task':' tasks')));
+      a.appendChild(el('span','ct',t.special?(day.tlabel||'set a date'):n+(n===1?' task':' tasks')));
       a.addEventListener('click',function(e){e.preventDefault();setTab(t.id)});
       nl.appendChild(a);
     });
     var cur=tabById(tab), tn=$('tabname'); tn.textContent='';
-    var d2=el('span','dot'); d2.style.setProperty('--c',cur.cat?'var(--'+cur.cat+')':'var(--ink)'); tn.appendChild(d2);
+    var d2=el('span','dot'); d2.style.setProperty('--c',cur.special?'var(--pb)':cur.cat?'var(--'+cur.cat+')':'var(--ink)'); tn.appendChild(d2);
     tn.appendChild(el('span','',cur.label));
   }
 
@@ -599,9 +644,37 @@ if(typeof document!=='undefined')(function(){
     renderHeader();
     var now=new Date(), isToday=sameDay(view,now), nowMin=now.getHours()*60+now.getMinutes();
     var day=buildDay(view), k='agenda:'+key(view), GK='agenda:launch';
-    var cur=tabById(tab), isDay=tab==='day';
+    var cur=tabById(tab), isDay=tab==='day', isT=tab==='tournament';
     function isDone(it){if(it.inj)return it.inj==='log';var arr=store.get(it.g?GK:k)||[];return arr.indexOf(it.id)>-1}
     function rerender(){var y=window.scrollY;render();window.scrollTo(0,y)}
+
+    // Tournament: date and first match time, kept on this device
+    var TK='agenda:tourney', tz=store.get(TK)||{}, tDate=null, tMatch=null, tDays=null, vDays=null;
+    var today0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    if(tz.date){var tm=/^(\d+)-(\d+)-(\d+)$/.exec(tz.date);if(tm){tDate=new Date(+tm[1],+tm[2]-1,+tm[3]);tDays=Math.round((tDate-today0)/864e5);vDays=Math.round((tDate-view)/864e5)}}
+    if(tz.time){var tt=/^(\d+):(\d+)$/.exec(tz.time);if(tt)tMatch=(+tt[1])*60+(+tt[2])}
+    var tcards=tourneyCards(tDays,tMatch), tview=tourneyCards(vDays,tMatch);
+    function tsec(id){for(var i=0;i<tview.length;i++)if(tview[i].id===id)return tview[i].sec;return []}
+    day.tlabel=tDate==null?'set a date':tDays>1?'in '+tDays+' days':tDays===1?'tomorrow':tDays===0?'today':'past';
+    if(tDate&&vDays!=null){
+      if(vDays===2){day.items.push({id:'tp-2',s:T(20,0),e:T(20,20),title:'Tournament prep: 2 days out',cat:'pb',note:'Read it through and start electrolytes.',tags:['tournament'],dl:'Checklist',sec:tsec('two')});day.glance.push(['pb','Tournament in 2 days'])}
+      if(vDays===1){day.items.push({id:'tp-1',s:T(20,0),e:T(20,30),title:'Tournament prep: the night before',cat:'pb',note:'Read it through, pack the bag, lay out your clothes.',tags:['tournament'],dl:'Read-through',sec:tsec('night').concat([S('Bag',BAG.map(function(b){return L(b[1])}))])});day.glance.push(['pb','Tournament tomorrow'])}
+      if(vDays===0){
+        var wake=T(7,40);
+        if(tMatch!=null&&tMatch-210<wake){
+          wake=Math.max(0,tMatch-210);
+          day.items.forEach(function(x){if(x.id==='up'){x.s=wake;x.note='Earlier today: 90 minutes before you need to be at the venue, plus your drive.';x.tags=['tournament']}if(x.id==='bfast'){x.s=wake+5;x.tags=['tournament']}});
+        }
+        day.items.push({id:'tp-0',s:wake+1,title:'Tournament day',cat:'pb',note:'Electrolytes first, then breakfast.',tags:['tournament'],dl:'Morning plan',sec:tsec('morning')});
+        if(tMatch!=null){
+          day.items.push({id:'tp-arrive',s:Math.max(0,tMatch-120),title:'Arrive at the venue',cat:'pb',note:'2 hours before your first match.',tags:['tournament'],dl:'Why',sec:[P('Why 2 hours','Time for paddle testing, finding a warm-up court and fixing any gear problem.')]});
+          day.items.push({id:'tp-warm',s:Math.max(0,tMatch-90),e:Math.max(1,tMatch-30),title:'Warm-up',cat:'pb',note:'Dynamic, then hitting, then games at match speed.',tags:['tournament'],dl:'The warm-up',sec:tsec('warmup')});
+          day.items.push({id:'tp-match',s:tMatch,title:'First match',cat:'pb',note:'Between matches: cool down, eat a little, warm up again.',tags:['tournament'],dl:'Between matches',sec:tsec('between')});
+        }
+        day.glance.push(['pb','Tournament day']);
+      }
+      if(vDays>=0&&vDays<=6)day.items.forEach(function(x){if(x.id==='gym')x.tags=[vDays===0?'tournament day: skip':vDays===1?'tournament tomorrow: skip':'tournament week: half the sets']});
+    }
 
     // Injection timer: 5 days from each logged time, kept on this device
     var IK='agenda:inj', ilog=((store.get(IK)||{}).log||[]).slice().sort(function(a,b){return a-b});
@@ -609,7 +682,7 @@ if(typeof document!=='undefined')(function(){
     if(ilast!=null){
       idue=new Date(ilast);idue.setDate(idue.getDate()+5);
       dueDay=new Date(idue.getFullYear(),idue.getMonth(),idue.getDate());
-      overdueDays=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-dueDay)/864e5);
+      overdueDays=Math.round((today0-dueDay)/864e5);
     }
     function fmtTS(x){x=new Date(x);return shortD(x)+', '+clock(x.getHours()*60+x.getMinutes())}
     function injSave(a){store.set(IK,{log:a.slice(-40)})}
@@ -681,8 +754,8 @@ if(typeof document!=='undefined')(function(){
     }else su.hidden=true;
 
     // Day blocks
-    var lh=$('listhead'); lh.hidden=isDay; lh.textContent=isDay?'':DOW[view.getDay()]+', '+MON[view.getMonth()]+' '+view.getDate();
-    var list=$('list'); list.textContent='';
+    var lh=$('listhead'); lh.hidden=isDay||isT; lh.textContent=isDay?'':DOW[view.getDay()]+', '+MON[view.getMonth()]+' '+view.getDate();
+    var list=$('list'); list.textContent=''; list.hidden=isT; $('progress').hidden=isT;
     var items=isDay?day.items:day.items.filter(function(x){return x.cat===cur.cat}), placedNow=false, live=[], next=null;
     function nowLine(){
       var li=el('li','nowline');li.setAttribute('aria-label','Current time');
@@ -777,16 +850,35 @@ if(typeof document!=='undefined')(function(){
 
     // Reference cards (section tabs only)
     var rf=$('refs'); rf.textContent=''; rf.hidden=isDay;
+    if(isT){
+      // Date card
+      var tc=el('section','inj tdate');tc.style.borderLeftColor='var(--pb)';
+      var tk=el('div','k','Your next tournament');tk.style.color='var(--pb)';tc.appendChild(tk);
+      tc.appendChild(el('div','v',tDate==null?'No date set':shortD(tDate)+(tMatch!=null?', first match '+clock(tMatch):'')));
+      tc.appendChild(el('div','n',tDate==null?'Add the date and the prep shows up in your day: a read-through 2 days out and the night before, and your clock on the day.':tDays>1?tDays+' days away. The card for where you are now opens on its own.':tDays===1?'Tomorrow. Read the night-before card tonight.':tDays===0?'Today. Morning, warm-up and between-match cards are open.':'That date has passed. Set the next one.'));
+      var tf=el('div','rowf');
+      var di=el('input');di.type='date';di.id='tdate';di.value=tz.date||'';di.setAttribute('aria-label','Tournament date');
+      var ti=el('input');ti.type='time';ti.id='ttime';ti.value=tz.time||'';ti.setAttribute('aria-label','First match time');
+      var sv=el('button','pbtn','Save');sv.type='button';sv.id='tsave';
+      sv.addEventListener('click',function(){store.set(TK,{date:di.value||'',time:ti.value||''});openRef={};rerender()});
+      tf.appendChild(di);tf.appendChild(ti);tf.appendChild(sv);
+      if(tz.date){var cl=el('button','btn','Clear');cl.type='button';cl.id='tclear';cl.addEventListener('click',function(){store.set(TK,{});store.set('agenda:bag',[]);openRef={};rerender()});tf.appendChild(cl)}
+      tc.appendChild(tf);
+      tc.appendChild(el('div','n','Date, then first match time if you know it. Saved on this device only.'));
+      rf.appendChild(tc);
+      rf.appendChild(el('h2','sech','Read-through'));
+    }
     if(!isDay){
-      rf.appendChild(el('h2','sech','The plan'));
-      refsFor(tab,view).forEach(function(c,i){
-        var id=tab+'-'+i, card=el('div','ref'+(openRef[id]?' open':'')+(c.today?' istoday':''));
-        card.style.setProperty('--c','var(--'+cur.cat+')');
+      if(!isT)rf.appendChild(el('h2','sech','The plan'));
+      (isT?tcards:refsFor(tab,view)).forEach(function(c,i){
+        var id=tab+'-'+i; if(isT&&openRef[id]===undefined&&c.today)openRef[id]=true;
+        var card=el('div','ref'+(openRef[id]?' open':'')+(c.today?' istoday':''));
+        card.style.setProperty('--c','var(--'+(cur.cat||'pb')+')');
         var tap=el('button','tap');tap.type='button';tap.id='r-'+id;
         tap.setAttribute('aria-expanded',openRef[id]?'true':'false');tap.setAttribute('aria-controls','rd-'+id);
         tap.appendChild(el('span','rt',c.title));
         tap.appendChild(el('span','rsb',c.sub));
-        if(c.today&&tab!=='content'){var tg=el('span','tags');tg.appendChild(el('span','tag','this day'));tap.appendChild(tg)}
+        if(c.today&&tab!=='content'){var tg=el('span','tags');tg.appendChild(el('span','tag',isT?'where you are now':'this day'));tap.appendChild(tg)}
         var hint=el('span','hint');hint.appendChild(el('span','chev','›'));hint.appendChild(el('span','hl','Open'));tap.appendChild(hint);
         card.appendChild(tap);
         var body=detailBody(c.sec,'rd-'+id);body.hidden=!openRef[id];card.appendChild(body);
@@ -796,6 +888,22 @@ if(typeof document!=='undefined')(function(){
         });
         rf.appendChild(card);
       });
+    }
+    if(isT){
+      // Bag checklist with its own ticks
+      var bdone=store.get('agenda:bag')||[];
+      var bc=el('section','panel setup');var bi=el('div','in');bi.style.paddingTop='12px';
+      bi.appendChild(el('p','h','Bag checklist · '+bdone.length+' of '+BAG.length+' packed'));
+      var bul=el('ul');
+      BAG.forEach(function(b){
+        var li=el('li'),lab=el('label'),cb=el('input');cb.type='checkbox';cb.id='bag-'+b[0];cb.checked=bdone.indexOf(b[0])>-1;
+        cb.addEventListener('change',function(){var c2=store.get('agenda:bag')||[];var i=c2.indexOf(b[0]);if(cb.checked&&i<0)c2.push(b[0]);if(!cb.checked&&i>-1)c2.splice(i,1);store.set('agenda:bag',c2);rerender()});
+        lab.appendChild(cb);lab.appendChild(el('span','rm',b[1]));li.appendChild(lab);bul.appendChild(li);
+      });
+      bi.appendChild(bul);
+      var br=el('div','rowf');br.style.marginTop='12px';var rb=el('button','btn','Reset the list');rb.type='button';rb.id='bagreset';rb.addEventListener('click',function(){store.set('agenda:bag',[]);rerender()});br.appendChild(rb);
+      var bsrc=el('a','','Based on Zane Navratil\'s bag');bsrc.href=TP.bag;bsrc.rel='noopener';bsrc.style.fontSize='13px';br.appendChild(bsrc);
+      bi.appendChild(br);bc.appendChild(bi);rf.appendChild(bc);
     }
   }
 
