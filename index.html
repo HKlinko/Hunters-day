@@ -342,6 +342,156 @@ function pick(arr,d){return arr.length?arr[dayIndex(d)%arr.length]:''}
 function isLastSunday(d){var n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7);return n.getMonth()!==d.getMonth()}
 function clock(min){var h=Math.floor(min/60),m=min%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+(m<10?'0':'')+m+' '+ap}
 
+/* Title formats from TubeLab's November 2026 data, and the topic bank built on them */
+var FMT=[['The Dark Side of [X] Explained',10.4],['Is [X] the New King of [Y]?',9.9],['The Hard Truth About [X]',9.6],['Why [X] Are the [Y] on Earth',9.4],['The Strangest [X] on Earth',9.2],['What Really Happens Inside [X]',8.5],['Why [X] Took [Y] Years',7.9],['The True Story Behind [X]',7.5],['Why Everyone Is Leaving [X]',7.2],['Why Nobody Lives in [X]',7.2]];
+var FMT_URL='https://x.com/tubelabhq/status/2128204235175260401';
+var FBEATS=[
+ ['Say the title, then name the thing everyone loves about it','Give the two or three ugly parts nobody mentions','End on whether it is still worth it, in one line'],
+ ['Ask the question straight to camera','Give the best case for and one case against','Pick a side and tell people to argue with you'],
+ ['Say the hard truth in one sentence, no warm-up','Tell the moment that convinced you','End on who is going to be mad about it'],
+ ['State the claim like it is a fact','Give three quick pieces of evidence from your own games','Ask if anyone can name someone who tops it'],
+ ['Show it or describe it in the first second','Say where you saw it and how everyone reacted','Ask if anyone has seen something stranger'],
+ ['Promise the inside view in one line','Walk through three moments outsiders never see','End on the one that surprises people most'],
+ ['Say the number first','Tell the stretch where you were stuck','End on what finally changed, in one line'],
+ ['Start in the middle of the moment','Tell it in order, in under 30 seconds','End on the part you still think about'],
+ ['Name what people are leaving and what for','Give the two real reasons you hear','Say whether you are leaving too'],
+ ['State it as a mystery','Give the real reason, then the funny reason','Ask who still does it']
+];
+var GBEATS=['Say the title in the first second','Show or tell the one moment that proves it','End on a question people can answer in one word'];
+function tp(t,f,a){return {t:t,f:f,a:a}}
+var TOPICS={
+ car:[
+  tp('The hard truth about open play',2,'The unwritten pecking order, and what it is like on either end of it.'),
+  tp('The true story behind my worst loss',7,'A match you still replay. Keep it funny, not bitter.'),
+  tp('The dark side of being a 5.0, explained',0,'Nobody wants to warm up with you and everybody wants to beat you.'),
+  tp('The strangest thing I saw on a court this week',4,'One real moment from your own games. Leave names out.'),
+  tp('Why reaching 5.0 took me __ years',6,'Fill in your number. The plateau is the story.'),
+  tp('What really happens inside a 5.0 game',5,'The trash talk, the targeting, the silent agreements.'),
+  tp('Why lobbers are the most hated players on earth',3,'An affectionate rant.'),
+  tp('Why everyone is leaving tennis',8,'What tennis people say the first time they try pickleball.'),
+  tp('Why nobody wants to play singles',9,'Including you.'),
+  tp('Is pickleball the new king of rec sports?',1,'What you see on public courts every week.'),
+  tp('The dark side of pickleball addiction, explained',0,'Count the hours you were on a court this week, out loud.'),
+  tp('The true story behind how I started playing',7,'Your first day with a paddle, and how bad it was.'),
+  tp('The strangest serve on earth',4,'The weirdest serve you have faced, and whether it worked.'),
+  tp('What really happens inside a pickleball tournament',5,'The waiting, the snacks, the overthinking.'),
+  tp('Why pickleball players are the most optimistic people on earth',3,'"One more game" at 9 pm.'),
+  tp('Why everyone is leaving open play',8,'Private games, group chats, and who gets invited.'),
+  tp('Why nobody calls the score right',9,'The three ways people get it wrong, acted out.'),
+  tp('Why my worst shot took __ years to fix',6,'Pick the shot that embarrassed you longest. Story, not instruction.'),
+  tp('The hard truth about your pickleball group chat',2,'Who organizes, who flakes, who replies "in" at the last second.'),
+  tp('The dark side of line calls, explained',0,'The worst call you have ever seen, and what you said.'),
+  tp('Is the tweener the new king of showing off?',1,'When you tried one, and how it went.'),
+  tp('The true story behind the best shot I ever hit',7,'And how you have failed to repeat it.'),
+  tp('The strangest paddle I have ever seen on a court',4,'Homemade grips, ancient wood, something from a garage.'),
+  tp('What really happens inside my head at 9-9-2',5,'The honest inner monologue.'),
+  tp('Why early-morning players are the most committed people on earth',3,'The 6 am crowd and their coffee.'),
+  tp('Why everyone is leaving their old paddle every six months',8,'How many paddles you have gone through.'),
+  tp('Why nobody admits the ball was in',9,'Reenact the pause before the call.'),
+  tp('Why finding a good doubles partner took me __ years',6,'The bad fits before the good one. No names.'),
+  tp('The hard truth about playing in the wind',2,'Everyone looks two levels worse, including you.'),
+  tp('The dark side of a two-hour commute, explained',0,'What you think about in the car, and why you film here.')
+ ],
+ opinion:[
+  tp('Is the lob the new king of rec play?',1,'Should it be allowed, and what do you really think of people who live on it?'),
+  tp('The hard truth about DUPR',2,'What a number does to how people act on a court.'),
+  tp('Why bangers are the most misunderstood players on earth',3,'Defend them, or do not.'),
+  tp('The dark side of $250 paddles, explained',0,'What the price tag buys and what it does not.'),
+  tp('Why everyone is leaving outdoor courts for indoor clubs',8,'Weather, wind, cost, and what gets lost.'),
+  tp('Why nobody respects the kitchen line',9,'The foot faults nobody calls in rec play.'),
+  tp('Is the two-handed backhand the new king of the kitchen?',1,'Trend or takeover?'),
+  tp('The hard truth about "just for fun" games',2,'Nobody is actually playing just for fun.'),
+  tp('The strangest rule in pickleball',4,'Pick the one you would delete tomorrow.'),
+  tp('The dark side of chasing a rating, explained',0,'Ducking games, picking partners, protecting the number.'),
+  tp('Is pickleball the new king of first dates?',1,'Great idea or a red flag?'),
+  tp('The hard truth about pickleball noise',2,'Are the neighbors right?'),
+  tp('Why mixed doubles is the most dramatic format on earth',3,'Three reasons, from matches you have played.'),
+  tp('Why everyone is leaving their rec league',8,'What makes people quit a league.'),
+  tp('Why nobody warms up',9,'And what the first three games look like because of it.'),
+  tp('The hard truth about playing up',2,'Everyone wants to play up. Nobody wants to play down.'),
+  tp('Is drilling the new king of boring?',1,'Drilling against playing: which one is actually fun?'),
+  tp('The dark side of open play etiquette, explained',0,'Paddle stacks, court hogs, and the four-off rule.'),
+  tp('The hard truth about new paddle hype',2,'Every launch is the best paddle ever, for about a month.'),
+  tp('Why nobody wants to ref',9,'What happens when you ask for a volunteer.')
+ ],
+ skit:[
+  tp('Every open play has these five people',-1,'Play all five. One line each.'),
+  tp('POV: your partner says "yours" on every ball',-1,'Three balls, three "yours", one look at the camera.'),
+  tp('What really happens inside a pickleball group chat',5,'Read the messages out loud as different people.'),
+  tp('Walking onto the court with a new paddle',-1,'The strut, then the first shot into the net.'),
+  tp('Explaining pickleball to someone who has never played',-1,'You play both sides. The kitchen confuses everyone.'),
+  tp('The four stages of losing to a lobber',-1,'Denial, anger, bargaining, lobbing back.'),
+  tp('How every "one more game" actually goes',-1,'Cut to three games later.'),
+  tp('The player who calls every close ball out',-1,'Escalate the calls until one is absurd.'),
+  tp('When your partner apologizes after every shot',-1,'Including the winners.'),
+  tp('Telling my family I cannot come, I have pickleball',-1,'Phone call skit, both ends.'),
+  tp('The paddle tap after a win versus after a loss',-1,'Same tap, two very different faces.'),
+  tp('Me pretending the sun was in my eyes',-1,'Indoors.')
+ ],
+ gear:[
+  tp('What really happens inside my pickleball bag',5,'Empty it on camera. Include the junk.'),
+  tp('Is this $__ paddle the new king of budget paddles?',1,'One cheap paddle, one honest session.'),
+  tp('The true story behind the paddle I keep going back to',7,'What you left it for, and why you came back.'),
+  tp('The strangest thing in my pickleball bag',4,'The item nobody else carries.'),
+  tp('Why finding the right shoes took me __ years',6,'The pairs that failed first.'),
+  tp('The dark side of paddle hype, explained',0,'What you bought because of a video.'),
+  tp('Why nobody uses the paddle they bought last year',9,'Show yours.'),
+  tp('Why overgrips are the most underrated $3 on earth',3,'Fresh grip against a dead one, on camera.'),
+  tp('The hard truth about the cheapest paddle I could find',2,'Play a real game with it.'),
+  tp('Why everyone is leaving their old pickleball bag',8,'Backpack, sling or tote: what you carry now.')
+ ],
+ pbp:[
+  tp('Calling my own rec game like it is the finals',-1,'Full broadcast voice over an ordinary point.'),
+  tp('The true story behind this point',7,'Narrate what you were thinking, shot by shot.'),
+  tp('Nature documentary: me at the kitchen line',-1,'Calm narrator voice. You are the animal.'),
+  tp('The strangest point I played this week',4,'Let the clip run, then react.'),
+  tp('Miss of the week, with full commentary',-1,'Your worst miss, replayed twice.'),
+  tp('What really happens inside a hands battle',5,'Slow it down and call every exchange.'),
+  tp('The dark side of my footwork, explained',0,'Self-roast over one clip.'),
+  tp('Courtroom drama: was that ball in?',-1,'Argue both sides, then rule.'),
+  tp('The hard truth about this shot selection',2,'One bad decision, full replay.'),
+  tp('A dramatic retelling of a completely average point',-1,'Movie-trailer voice.')
+ ],
+ life:[
+  tp('What really happens inside a full day of pickleball',5,'Work on court until noon, then your own gym session and match.'),
+  tp('The hard truth about dating a pickleball pro',2,'Her side of it, if she is up for it. Otherwise film your solo day off.'),
+  tp('What I eat when I am on a court six days a week',-1,'Breakfast, lunch in the car, dinner. Real food, no advice.'),
+  tp('The true story behind my day off',7,'What you do when you are not holding a paddle. Or admit you still are.'),
+  tp('Why building this routine took me __ years',6,'Morning to lights out, in ten clips.'),
+  tp('What really happens inside my gym session',5,'Three lifts, one line each on why you do them for pickleball.'),
+  tp('The strangest part of my week',4,'The one habit people do not expect.'),
+  tp('Why nobody sees the 7:40 am part',9,'The boring start to a day that ends on a court.')
+ ]
+};
+var SERIES={car:'Car thoughts',opinion:'Strong opinion',skit:'Skit',gear:'Gear pick',pbp:'Play-by-play',life:'Life thread'};
+var PSERIES={drive:'car',opinion:'opinion',debate:'opinion',skit:'skit',gear:'gear',pbp:'pbp',life:'life'};
+var SKEYS=['car','opinion','skit','gear','pbp','life'];
+var BUF=2;
+function newPipe(){var z=function(){var o={};SKEYS.forEach(function(k){o[k]=0});return o};return {rec:z(),post:z(),pre:z(),log:[]}}
+function topicFor(s,k,pre){
+  if(k<=pre)return {t:'Recorded before the topic list',f:-2,a:'One you filmed before topics were assigned.'};
+  var arr=TOPICS[s],i=k-pre-1,o=arr[i%arr.length];
+  return {t:o.t,f:o.f,a:o.a,again:i>=arr.length};
+}
+function topicSec(s,k,pre){
+  var t=topicFor(s,k,pre),sec=[P('Topic',t.t)];
+  sec.push(P('What it is about',t.a+(t.again?' You have covered this once; take a new angle.':'')));
+  if(t.f>=-1)sec.push(S('What to say',(t.f>=0?FBEATS[t.f]:GBEATS).map(function(x){return L(x)}),true));
+  if(t.f>=0)sec.push(P('Title format','"'+FMT[t.f][0]+'". Videos using it averaged '+FMT[t.f][1]+'x their channel\'s usual views in TubeLab\'s November data.'));
+  return sec;
+}
+function pipeState(it,st){
+  var p=it.pipe,s=p.series;
+  if(p.kind==='rec'){
+    if(s==='carauto'){var bc=st.rec.car-st.post.car,bo=st.rec.opinion-st.post.opinion;if(bc>=BUF&&bo>=BUF)return {series:'car',status:'ahead',both:true};s=bc<=bo?'car':'opinion'}
+    else if(st.rec[s]-st.post[s]>=BUF)return {series:s,status:'ahead'};
+    return {series:s,k:st.rec[s]+1,status:'todo'};
+  }
+  if(st.post[s]<st.rec[s])return {series:s,k:st.post[s]+1,status:'ready'};
+  return {series:s,k:st.rec[s]+1,status:'blocked'};
+}
+function pipeStep(it,st){var r=pipeState(it,st);if(r.status==='todo')st.rec[r.series]++;if(r.status==='ready')st.post[r.series]++;return r}
+
 function postsFor(d){var ph=phaseFor(d),w=d.getDay(),n=ym(d);if(!ph)return null;var noon=NOON[w];if(w===0&&n>=202701)noon='gear';if(n===202612&&d.getDate()===2)noon='skit';var eve=ph===3?EVE3[w]:(ph===2?EVE2[w]:null);return {noon:noon,eve:eve||null}}
 function shortD(x){return DN[x.getDay()]+' '+MN[x.getMonth()]+' '+x.getDate()}
 
@@ -377,6 +527,7 @@ function refsFor(tab,d){
     card("This week's posts",ph?PHASE_NAME[ph]:'Posting starts Tue Dec 1',[S('Monday to Sunday',rows)],true);
     card('Weekly filming rhythm','Solo by default; Wednesday is the helper day',[S('When you film',[L('Monday to Friday','drive-home video, parked, on your own'),L('Monday, Tuesday, Thursday','tripod behind the baseline at play; no one runs it'),L('Wednesday','tripod on your scored drills, plus any skit that needs two people'),L('Friday','the Play-by-play voiceover, 10 minutes'),L('Saturday','life-thread clips, and a solo skit from March')]),S('When you edit',[L('Thursday','30 minutes pulling the best rallies'),L('Sunday','90 minutes editing and scheduling, 15 minutes on the numbers')])]);
     card('The pillars','What each kind of post is',[S('Pillars',['rally','pbp','drive','opinion','skit','gear','reply','debate'].map(function(k){return L(PILLAR[k].name,'','',PILLAR[k].how)}).concat([L('Life thread','','','Rotates weekly: a full day, a girlfriend bit or solo day-off routine, gym and food.')]))]);
+    card('The 10 title formats','From TubeLab, ranked by how far videos beat their channel\'s usual views',[S('Format and score',FMT.map(function(f){return L(f[0],f[1]+'x')})),P('How they are used here','Most Car thoughts, Strong opinion and Gear pick topics are written in one of these formats. The scores come from long YouTube videos, so treat them as a starting point for shorts.'),S('Source',[L('TubeLab on X','',FMT_URL)])]);
     card('Editing and captions','Rules for every short',[S('Editing',EDIT_RULES),S('Caption',CAPTION)]);
     card('Rules that keep it going','From the playbook',[S('Rules',[L('Any post at 3 times your median gets remade twice within 7 days'),L('A pillar under your median for 8 straight weeks gets cut or changed'),L('Never miss two days in a row; post a spare drive-home video instead')]),S('At work',[L('Written approval from The Reserve before filming on their courts'),L('Never show or describe a member in a way they could be recognized')])]);
   }
@@ -436,7 +587,9 @@ function postItem(id,s,pk,d,second){
   if(hook)sec.push(P('Hook idea',hook));
   sec.push(S('Caption',CAPTION));
   sec.push(P('If it is not scheduled','Post it by hand from your phone, then tick this off.'));
-  return {id:id,s:s,title:(second?'Second post: ':'Post goes out: ')+p.name,cat:'content',note:note,tags:['scheduled on Sunday'],dl:'Hook and caption',sec:sec};
+  var o={id:id,s:s,title:(second?'Second post: ':'Post goes out: ')+p.name,cat:'content',note:note,tags:['scheduled on Sunday'],dl:'Hook and caption',sec:sec};
+  if(PSERIES[pk])o.pipe={kind:'post',series:PSERIES[pk],pillar:pk};
+  return o;
 }
 
 function buildDay(d){
@@ -453,7 +606,7 @@ function buildDay(d){
     var csec=[P('Hours',clock(T(9,0))+' to '+clock(end)+'.'),S('On court',[L('Keep fluid loss under 2% of body weight; sodium helps you hold fluid'),L('The outdoor start covers your morning light for sleep')])];
     add({id:'coach',s:T(9,0),e:end,title:'Coach',cat:'work',note:'',dl:'Details',sec:csec});
     add({id:'lunch',s:end,title:'Lunch',cat:'food',note:'Cooler bag now, or a drive-thru on the way home.',dl:'10 options',sec:LUNCH_SEC});
-    if(ph)add({id:'filmdrive',s:end+5,e:end+10,title:'Film the drive-home video',cat:'content',note:'Parked, same seat, 30 to 45 seconds. Never while driving.',tags:['solo'],dl:'Hook and how',sec:[P('Hook idea',pick(PILLAR.drive.hooks,d)),S('How',[L('Park first. Same seat and framing every day.'),L('One funny moment, gripe or take from your own pickleball life; nothing about lessons'),L('Say the hook in the first second'),L('30 to 45 seconds, one take if you can')]),P('Why daily','Five a week gives you 2 to post and 3 spares for missed days.')]});
+    if(ph)add({id:'filmdrive',pipe:{kind:'rec',series:'carauto'},s:end+5,e:end+10,title:'Film the drive-home video',cat:'content',note:'Parked, same seat, 30 to 45 seconds. Never while driving.',tags:['solo'],dl:'Hook and how',sec:[P('Hook idea',pick(PILLAR.drive.hooks,d)),S('How',[L('Park first. Same seat and framing every day.'),L('One funny moment, gripe or take from your own pickleball life; nothing about lessons'),L('Say the hook in the first second'),L('30 to 45 seconds, one take if you can')]),P('Why daily','Five a week gives you 2 to post and 3 spares for missed days.')]});
     add({id:'drive2',s:end+10,e:end+70,title:'Drive home',cat:'work',dl:'Drive-thru orders',sec:[P('Plan','One hour. Home about '+clock(end+70)+'.'),S('Drive-thru orders',DRIVETHRU)]});
     glance.push(['work','Coach '+clock(T(9,0))+' to '+clock(end)]);
   }else{
@@ -478,21 +631,23 @@ function buildDay(d){
   if(w===1||w===2||w===4){
     var fixed=w===1;
     if(ph)add({id:'tripod',s:T(16,55),e:T(17,0),title:'Set up the tripod',cat:'content',note:'Behind the baseline, recording the whole session. No one has to run it.',tags:['no helper needed'],dl:'Setup',sec:[S('Setup',[L('Phone on a tall tripod or fence mount behind the baseline'),L("Get the other players' OK before you record"),L('Record the whole session; you need 3 rallies a week'),L('When a good point happens, note the clock so you can find it')]),P('If no point is usable','Film one clean shot off a drop feed on your own and caption it the same way.')]});
+    if(ph>2&&w===2)add({id:'filmpbp2',pipe:{kind:'rec',series:'pbp'},s:T(20,0),e:T(20,10),title:'Record a Play-by-play voiceover',cat:'content',note:'Two go out a week now. Ten minutes after dinner.',tags:['solo'],dl:'How',sec:[S('How',[L('Pick one rally from this week'),L('Watch it once, then record yourself calling it'),L('Keep it under 30 seconds')])]});
     var around=[L('Warm up with leg swings, lunges and shuffles'),L('Chocolate milk in the car after')];
     if(!fixed)around.push(L('End by 8:40 pm, 9:40 at the latest, to protect the 10:40 lights out'));
     add({id:'play',s:T(17,0),e:T(19,0),title:'Play, 2 hours',cat:'pb',note:'Pick one drilled shot and force it.',tags:fixed?[]:['time varies'],dl:'Game plan',sec:[P('In games','Pick one shot from this week\'s drilling and force it. Drilled shots only stick when you use them in games.'),S("Men's doubles",MENS),S('Mixed doubles',MIXED),S('Before and after',around)]});
     glance.push(['pb',fixed?'Play 5:00 to 7:00 pm':'Play 2 hours']);
   }else if(w===3||w===5){
     add({id:'skills',s:T(16,30),e:T(17,30),title:SKILLS[w].name,cat:'pb',note:'With your partner, 60 minutes.',tags:['time varies'],dl:SKILLS[w].drills.length+' drills',sec:[S('Drills, in order',SKILLS[w].drills,true),S('Rules',SKILL_RULES),P('Some weeks','You also play 2 hours today.'+(w===5?' If so, drop the last drill.':''))]});
-    if(ph&&w===3)add({id:'filmtip',s:T(17,10),e:T(17,30),title:'Film with your partner',cat:'content',note:'Your one day with a helper. Batch everything that needs a second person.',tags:['helper day'],dl:'What to film',sec:[S('Film today',[L('Run the tripod on your scored drills','','','Hands battles and dink games give you extra rallies for Play-by-play and Rally posts.'),L('One two-person skit','','',ph>1?"Tuesday's evening post.":'A spare for now; skits get their own slot from March.')]),P('Skit idea',pick(PILLAR.skit.hooks,d)),S('How',[L("Get your partner's OK to be in it"),L('Tripod at the side of the court, both of you in frame'),L('Three or four quick lines, hard cuts between them')])]});
-    if(ph&&w===5)add({id:'filmtip',s:T(17,45),e:T(17,55),title:'Record the Play-by-play voiceover',cat:'content',note:'No filming. Ten minutes at home or in the car.',tags:['solo'],dl:'Hook and how',sec:[P('Hook idea',pick(PILLAR.pbp.hooks,d)),S('How',[L('Pick one rally from this week: a great point or your worst miss'),L('Watch it once, then record yourself announcing over it'),L('Go big: sports broadcast, nature documentary, courtroom drama'),L('One take, under 30 seconds, no teaching')]),P('Posts',"Next Wednesday at noon. Sunday's edit lays the voiceover on the clip.")]});
+    if(ph&&w===3)add({id:'filmtip',pipe:{kind:'rec',series:'skit'},s:T(17,10),e:T(17,30),title:'Film with your partner',cat:'content',note:'Your one day with a helper. Batch everything that needs a second person.',tags:['helper day'],dl:'What to film',sec:[S('Film today',[L('Run the tripod on your scored drills','','','Hands battles and dink games give you extra rallies for Play-by-play and Rally posts.'),L('One two-person skit','','',ph>1?"Tuesday's evening post.":'A spare for now; skits get their own slot from March.')]),P('Skit idea',pick(PILLAR.skit.hooks,d)),S('How',[L("Get your partner's OK to be in it"),L('Tripod at the side of the court, both of you in frame'),L('Three or four quick lines, hard cuts between them')])]});
+    if(ph&&w===5)add({id:'filmtip',pipe:{kind:'rec',series:'pbp'},s:T(17,45),e:T(17,55),title:'Record the Play-by-play voiceover',cat:'content',note:'No filming. Ten minutes at home or in the car.',tags:['solo'],dl:'Hook and how',sec:[P('Hook idea',pick(PILLAR.pbp.hooks,d)),S('How',[L('Pick one rally from this week: a great point or your worst miss'),L('Watch it once, then record yourself announcing over it'),L('Go big: sports broadcast, nature documentary, courtroom drama'),L('One take, under 30 seconds, no teaching')]),P('Posts',"Next Wednesday at noon. Sunday's edit lays the voiceover on the clip.")]});
     glance.push(['pb',SKILLS[w].name]);
   }else if(w===6){
     add({id:'machine',s:T(10,0),e:T(11,30),title:'Ball machine focus day',cat:'pb',note:'60 to 90 minutes. Two Focus menu items marked M.',tags:['time varies'],dl:'Session plan',sec:[S('Session plan',MACHINE,true),S('Rules',[L('Pick two Focus menu items marked M each week'),L('An item comes off your list when you hold 70% across two weeks'),L('Warm up with leg swings, lunges and shuffles')])]});
     if(ph){
-      if(ph>1)add({id:'filmmachine',s:T(10,5),e:T(10,15),title:'Film a solo skit',cat:'content',note:'One relatable bit about rec play. You play both parts.',tags:['solo'],dl:'Idea and how',sec:[P('Skit idea',pick(PILLAR.skit.hooks,d)),S('How',[L('Film before the machine comes out'),L('Prop the phone and film each character from a different side'),L('Three or four quick lines, hard cuts between them'),L('Under 25 seconds')])]});
+      if(ph>1)add({id:'filmmachine',pipe:{kind:'rec',series:'skit'},s:T(10,5),e:T(10,15),title:'Film a solo skit',cat:'content',note:'One relatable bit about rec play. You play both parts.',tags:['solo'],dl:'Idea and how',sec:[P('Skit idea',pick(PILLAR.skit.hooks,d)),S('How',[L('Film before the machine comes out'),L('Prop the phone and film each character from a different side'),L('Three or four quick lines, hard cuts between them'),L('Under 25 seconds')])]});
       var nxt=LIFE[(Math.floor(dayIndex(d)/7)+1)%LIFE.length];
-      add({id:'filmlife',s:T(13,0),title:'Film life-thread clips',cat:'content',note:"Short clips through the day for next Saturday's post.",tags:['solo','any time today'],dl:"Next week's angle",sec:[P("Next week's angle",nxt.t+'.'),P('Hook idea',nxt.h),S('How',[L('5 to 8 short clips, 3 to 5 seconds each'),L('Record a voiceover line for each afterward')])]});
+      if(ym(d)*100+d.getDate()>=20261226)add({id:'filmgear',pipe:{kind:'rec',series:'gear'},s:T(13,30),e:T(13,40),title:'Film the gear pick',cat:'content',note:'At home, 10 minutes.',tags:['solo'],dl:'How',sec:[S('How',[L('Prop the phone at a table; the gear is the star'),L('Say the title in the first second'),L('One honest verdict, no spec sheet'),L('Under 40 seconds')])]});
+      add({id:'filmlife',pipe:{kind:'rec',series:'life'},s:T(13,0),title:'Film life-thread clips',cat:'content',note:"Short clips through the day for next Saturday's post.",tags:['solo','any time today'],dl:"Next week's angle",sec:[P("Next week's angle",nxt.t+'.'),P('Hook idea',nxt.h),S('How',[L('5 to 8 short clips, 3 to 5 seconds each'),L('Record a voiceover line for each afterward')])]});
     }
     glance.push(['pb','Ball machine, 60 to 90 min']);
   }else{
@@ -539,7 +694,7 @@ function buildDay(d){
   return {items:it,glance:glance,phase:ph};
 }
 
-if(typeof module!=='undefined')module.exports={buildDay:buildDay,phaseFor:phaseFor,clock:clock,PRE:PRE,PRE_EDIT:PRE_EDIT,refsFor:refsFor,tourneyCards:tourneyCards};
+if(typeof module!=='undefined')module.exports={buildDay:buildDay,phaseFor:phaseFor,clock:clock,PRE:PRE,PRE_EDIT:PRE_EDIT,refsFor:refsFor,tourneyCards:tourneyCards,TOPICS:TOPICS,FMT:FMT,FBEATS:FBEATS,newPipe:newPipe,pipeStep:pipeStep,pipeState:pipeState,topicFor:topicFor,topicSec:topicSec,SKEYS:SKEYS};
 
 /* ---------- Page ---------- */
 if(typeof document!=='undefined')(function(){
@@ -644,8 +799,97 @@ if(typeof document!=='undefined')(function(){
     var now=new Date(), isToday=sameDay(view,now), nowMin=now.getHours()*60+now.getMinutes();
     var day=buildDay(view), k='agenda:'+key(view), GK='agenda:launch';
     var cur=tabById(tab), isDay=tab==='day', isT=tab==='tournament';
-    function isDone(it){if(it.inj)return it.inj==='log';var arr=store.get(it.g?GK:k)||[];return arr.indexOf(it.id)>-1}
+    function isDone(it){if(it.inj)return it.inj==='log';if(it.pp){if(it.pp.status==='done')return true;return false}var arr=store.get(it.g?GK:k)||[];return arr.indexOf(it.id)>-1}
     function rerender(){var y=window.scrollY;render();window.scrollTo(0,y)}
+
+    // Recording and posting pipeline: topics move on when you tick, not when the date changes
+    var PK='agenda:pipe', st=store.get(PK), tkey=key(now), vkey=key(view), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var CATCH=['skit','pbp','life','gear'];
+    function hs(a,x){return a.indexOf(x)>-1?1:0}
+    function logFor(dk,slot,f){for(var i=st.log.length-1;i>=0;i--){var l=st.log[i];if(l[f]===dk&&l[f+'Slot']===slot)return l}return null}
+    function pSave(){st.log=st.log.slice(-400);store.set(PK,st)}
+    function resolveRec(x){var s1=x.pipe.series;if(s1!=='carauto')return s1;return (st.rec.car-st.post.car)<=(st.rec.opinion-st.post.opinion)?'car':'opinion'}
+    if(!st||!st.rec){
+      st=newPipe();st.owed={};st.seen='2026-11-30';
+      var lt=store.get('agenda:launch')||[];
+      st.pre.car=hs(lt,'v-drive1')+hs(lt,'v-spare');st.pre.opinion=hs(lt,'v-opinion');st.pre.skit=hs(lt,'v-coach1');st.pre.life=hs(lt,'v-life');
+      SKEYS.forEach(function(x){st.rec[x]=st.pre[x]});
+    }
+    if(!st.owed)st.owed={};
+    // Close out every day since the last visit: recorded videos go out on schedule, missed recordings carry forward
+    (function(){
+      var sp=(st.seen||tkey).split('-'), dd=new Date(+sp[0],+sp[1]-1,+sp[2]+1), g=0, ch=false;
+      while(dd<=t0&&g<120){
+        var dk=key(dd), old=store.get('agenda:'+dk)||[], past=dd<t0;
+        buildDay(dd).items.forEach(function(x){
+          if(!x.pipe||phaseFor(dd)===0)return;
+          if(x.pipe.kind==='rec'){
+            if(logFor(dk,x.id,'rec'))return;
+            if(hs(old,x.id)){var s0=x.pipe.series==='carauto'?'car':x.pipe.series;st.pre[s0]++;st.rec[s0]++;st.log.push({s:s0,k:st.rec[s0],rec:dk,recSlot:x.id});ch=true;return}
+            if(past){var s1=resolveRec(x);if(CATCH.indexOf(s1)>-1&&st.rec[s1]-st.post[s1]<1&&!st.owed[s1]){st.owed[s1]=dk;ch=true}}
+          }else if(past&&!logFor(dk,x.id,'post')){
+            var s2=x.pipe.series;
+            if(st.post[s2]<st.rec[s2]){st.post[s2]++;var k2=st.post[s2],le=null;st.log.forEach(function(l){if(l.s===s2&&l.k===k2)le=l});if(!le){le={s:s2,k:k2};st.log.push(le)}le.post=dk;le.postSlot=x.id;ch=true}
+          }
+        });
+        if(past){st.seen=dk;ch=true}
+        dd=new Date(dd.getFullYear(),dd.getMonth(),dd.getDate()+1);g++;
+      }
+      if(g>=120){st.seen=key(new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-1));ch=true}
+      if(ch)pSave();
+    })();
+    var rel=view<t0?-1:(isToday?0:1), peek=null, legacy=store.get('agenda:'+vkey)||[];
+    // Missed a weekly recording: it comes back today, after dinner, until it is ticked
+    if(day.phase>0&&rel===0){
+      var cn=0;
+      CATCH.forEach(function(sx){
+        var od=st.owed[sx], lg0=logFor(tkey,'catch-'+sx,'rec');
+        if(!od&&!lg0)return;
+        if(!lg0&&st.rec[sx]-st.post[sx]>=1)return;
+        var slot=false;day.items.forEach(function(x){if(x.pipe&&x.pipe.kind==='rec'&&x.pipe.series===sx)slot=true});
+        if(slot&&!lg0)return;
+        var op=od?od.split('-'):null, from=op?DOWL[new Date(+op[0],+op[1]-1,+op[2]).getDay()]:'';
+        day.items.push({id:'catch-'+sx,pipe:{kind:'rec',series:sx},s:T(20,10)+cn*10,e:T(20,20)+cn*10,title:'Catch up',cat:'content',note:'',tags:from?['moved from '+from]:[],dl:'Topic',
+          sec:[S('How',[L('Ten minutes after dinner, phone propped or in hand'),L('Tick it when it is recorded and the post picks it up')])]});
+        cn++;
+      });
+      if(cn)day.items.sort(function(a,b2){return a.s-b2.s});
+    }
+    if(day.phase>0&&rel===1){
+      peek=JSON.parse(JSON.stringify(st));var d3=new Date(t0),gd=0;
+      while(d3<view&&gd<400){
+        buildDay(d3).items.forEach(function(x){if(!x.pipe)return;if(gd===0&&logFor(tkey,x.id,x.pipe.kind))return;pipeStep(x,peek)});
+        d3=new Date(d3.getFullYear(),d3.getMonth(),d3.getDate()+1);gd++;
+      }
+      if(d3<view)peek=null;
+    }
+    if(day.phase>0)day.items.forEach(function(it){
+      if(!it.pipe)return;
+      var kind=it.pipe.kind, base=(it.sec||[]).filter(function(x){return ['How','Caption','Film today','Setup'].indexOf(x.h)>-1});
+      var pfx=it.id==='post2'?'Second post: ':'Post goes out: ';
+      if(rel<=0){var lg=logFor(vkey,it.id,kind);
+        if(lg){var t1=topicFor(lg.s,lg.k,st.pre[lg.s]);it.pp={kind:kind,series:lg.s,k:lg.k,status:'done'};
+          it.title=(kind==='rec'?'Recorded: ':'Posted: ')+SERIES[lg.s]+' #'+lg.k;it.note=t1.t;it.tags=[kind==='rec'?'recorded':'posted'];it.sec=topicSec(lg.s,lg.k,st.pre[lg.s]).concat(base);it.dl='Topic';return}}
+      if(rel<0){it.pp={kind:kind,status:'past'};it.tags=[kind==='rec'?'not ticked: moved forward':'nothing recorded for this slot'];return}
+      if(rel===1&&!peek){it.pp={kind:kind,status:'far'};return}
+      var r=rel===1?pipeStep(it,peek):pipeState(it,st), pre=st.pre[r.series], nm=SERIES[r.series];
+      it.pp={kind:kind,series:r.series,k:r.k,status:r.status,future:rel===1};
+      if(r.status==='ahead'){
+        it.note=r.both?'You are ahead: 2 Car thoughts and 2 opinions banked. Nothing to record today.':'You are ahead: 2 '+nm+' videos banked. Nothing to record today.';
+        it.tags=['ahead'];it.dl='Why';it.sec=[P('Why nothing today','The plan keeps two videos banked per series. This slot asks for a recording again once one of them posts.')].concat(base.filter(function(x){return x.h==='Film today'}));return}
+      var t2=topicFor(r.series,r.k,pre);
+      if(r.status==='todo'){
+        it.title=(it.id.indexOf('catch-')===0?'Catch up: record ':'Record: ')+nm+' #'+r.k;it.note=t2.t;it.dl='Topic and what to say';
+        it.tags=(it.tags||[]).concat(rel===1?['projected']:[]);it.sec=topicSec(r.series,r.k,pre).concat(base);return}
+      var pn=PILLAR[it.pipe.pillar].name;
+      if(r.status==='ready'){
+        it.title=pfx+pn+' #'+r.k;it.note=t2.t;it.dl='Topic and caption';
+        it.tags=[rel===1?'projected':'recorded, goes out today'];
+        it.sec=[P('Topic',t2.t),P('Title or first line',t2.f>=-1?t2.t:'Use the line you opened the video with.')].concat(base);return}
+      it.title=pfx+pn;it.note='Waiting on a recording: "'+t2.t+'". This post moves back until it is recorded.';
+      it.tags=['waiting on a recording'];it.dl='What is needed';
+      it.sec=[P('Record first',nm+' #'+r.k+': '+t2.t),P('Then','Tick the recording. This post picks it up at the next '+pn+' slot.')];
+    });
 
     // Tournament: date and first match time, kept on this device
     var TK='agenda:tourney', tz=store.get(TK)||{}, tDate=null, tMatch=null, tDays=null, vDays=null;
@@ -727,7 +971,7 @@ if(typeof document!=='undefined')(function(){
     // Launch and setup lists (full day and content)
     var su=$('setup'); su.textContent='';
     var ldone=store.get(GK)||[], lall=PRE.concat(PRE_EDIT), lleft=lall.filter(function(v){return ldone.indexOf(v.id)<0}).length;
-    var showLaunch=day.phase===0||(view.getFullYear()===2026&&view.getMonth()===11&&view.getDate()<=6&&lleft>0);
+    var showLaunch=day.phase===0;
     if(showLaunch&&tab==='content'){
       su.hidden=false;
       var box=el('div','in'); box.style.paddingTop='12px';
@@ -784,7 +1028,23 @@ if(typeof document!=='undefined')(function(){
       var cb=el('input');cb.type='checkbox';cb.id='c-'+it.id;cb.checked=isDone(it);cb.setAttribute('aria-label','Done: '+it.title);
       if(it.inj==='due'){cb.disabled=!isToday;cb.setAttribute('aria-label','Mark injection done now')}
       if(it.inj==='log'){cb.disabled=it.ts!==ilast;cb.setAttribute('aria-label','Remove this injection log')}
+      if(it.pp){
+        var ps=it.pp.status,sr=it.pp.series;
+        cb.disabled=!(isToday&&(ps==='todo'||ps==='ready'||(ps==='done'&&((it.pp.kind==='rec'&&it.pp.k===st.rec[sr]&&st.post[sr]<it.pp.k)||(it.pp.kind==='post'&&it.pp.k===st.post[sr])))));
+        if(ps==='todo')cb.setAttribute('aria-label','Mark recorded: '+it.note);
+        if(ps==='ready')cb.setAttribute('aria-label','Mark posted: '+it.note);
+      }
       cb.addEventListener('change',function(){
+        if(it.pp){
+          var q=it.pp,s2=q.series;
+          if(q.status==='todo'&&cb.checked){st.rec[s2]=q.k;delete st.owed[s2];st.log.push({s:s2,k:q.k,rec:tkey,recSlot:it.id})}
+          else if(q.status==='ready'&&cb.checked){st.post[s2]=q.k;var le=null;st.log.forEach(function(l){if(l.s===s2&&l.k===q.k)le=l});if(!le){le={s:s2,k:q.k};st.log.push(le)}le.post=tkey;le.postSlot=it.id}
+          else if(q.status==='done'&&!cb.checked){
+            if(q.kind==='rec'){st.rec[s2]=q.k-1;st.log=st.log.filter(function(l){return !(l.s===s2&&l.k===q.k)})}
+            else{st.post[s2]=q.k-1;st.log.forEach(function(l){if(l.s===s2&&l.k===q.k){delete l.post;delete l.postSlot}})}
+          }
+          pSave();rerender();return;
+        }
         if(it.inj==='due'){if(cb.checked)injAdd(Date.now());return}
         if(it.inj==='log'){if(!cb.checked)injRemove(it.ts);return}
         var kk=it.g?GK:k,c2=store.get(kk)||[],i=c2.indexOf(it.id);
@@ -869,7 +1129,12 @@ if(typeof document!=='undefined')(function(){
     }
     if(!isDay){
       if(!isT)rf.appendChild(el('h2','sech','The plan'));
-      (isT?tcards:refsFor(tab,view)).forEach(function(c,i){
+      var cards=isT?tcards:refsFor(tab,view);
+      if(tab==='content'){
+        var qs=[];SKEYS.forEach(function(x){var its=[];for(var j=1;j<=3;j++){var kk=st.rec[x]+j,tq=topicFor(x,kk,st.pre[x]);its.push(L('#'+kk+' '+tq.t,'','',tq.a))}qs.push(S(SERIES[x]+' · '+st.rec[x]+' recorded, '+st.post[x]+' posted',its))});
+        cards.unshift({title:'Your topic queue',sub:'The next three topics to record in each series',sec:qs,today:false});
+      }
+      cards.forEach(function(c,i){
         var id=tab+'-'+i; if(isT&&openRef[id]===undefined&&c.today)openRef[id]=true;
         var card=el('div','ref'+(openRef[id]?' open':'')+(c.today?' istoday':''));
         card.style.setProperty('--c','var(--'+(cur.cat||'pb')+')');
