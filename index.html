@@ -226,12 +226,73 @@ var LUNCH_SEC=[S('Drive-thru on the way home',DRIVETHRU),S('No heat, from a cool
 var DINNER_SEC=[S('Factor meals, no chicken',FACTOR),S('Frozen aisle',FROZEN),S('Or',[L('Any drive-thru order from the lunch list')]),P('Target','30 to 40 g of protein. Factor meals microwave in 2 minutes and the menu rotates weekly.')];
 
 /* Gym */
+var MS='https://www.muscleandstrength.com/exercises/', MGH='https://www.massgeneral.org/assets/MGH/pdf/orthopaedics/sports-medicine/physical-therapy/mass-general-wrist-and-elbow-strengthening-exercises.pdf';
+function G(zone,how,items){return {zone:zone,how:how,items:items}}
 var GYM={
- 1:{name:'Upper body',lifts:[L('Medicine ball rotational throw into a wall','3 x 6 per side','https://itfcoachingreview.com/index.php/journal/article/view/484'),L('Incline dumbbell press','4 x 6 to 10',SL+'dumbbell-incline-press/'),L('Lat pulldown','3 x 6 to 10',SL+'lat-pulldown-with-pronated-grip/'),L('Seated cable row','3 x 8 to 12',SL+'cable-close-grip-seated-row/'),L('Dumbbell shoulder press','3 x 8 to 10',SL+'dumbbell-shoulder-press/'),L('Cross-body cable raise, one arm','3 x 12 to 15 per arm','https://www.muscleandstrength.com/exercises/one-arm-cable-lateral-raise.html','For the backhand roll. Pulley at the bottom, handle starts at your opposite hip. Lift a nearly straight arm up and out to shoulder height, the same path as the roll. Lower for 3 seconds.'),L('Cable external shoulder rotation','3 x 12 to 15',SL+'cable-external-shoulder-rotation/'),L('Dumbbell curl','3 x 10 to 12',SL+'dumbbell-curl/'),L('Triceps pushdown with rope','3 x 10 to 12',SL+'tricep-pushdown-with-rope/'),L('Dumbbell wrist extension, palm down','3 x 10 to 20',SL+'dumbbell-wrist-extension/','For the backhand flick: this is the muscle that pops the wrist up. Lower for 3 seconds.'),L('Dumbbell forearm rotation, palm up to palm down','3 x 10 to 12 per arm','https://www.massgeneral.org/assets/MGH/pdf/orthopaedics/sports-medicine/physical-therapy/mass-general-wrist-and-elbow-strengthening-exercises.pdf','For flicks and rolls on both sides. Forearm on your thigh, elbow still, light dumbbell held by one end. Turn slowly all the way each direction. Start at 5 to 8 lb.')]},
- 3:{name:'Lower body and power',lifts:[L('Lateral bound, stick each landing','3 x 5 per side',SL+'lateral-bound/'),L('Single-leg goblet squat, then jumps on the same leg','3 rounds: 6 squats, 4 to 6 jumps per side',DK+'contrast-training-for-pickleball-building-strength-power-that-translates-to-the-court/'),L('Dumbbell Romanian deadlift','3 x 6 to 8',SL+'dumbbell-romanian-deadlift/'),L('Side lunge, holding a dumbbell','3 x 8 per side',SL+'side-lunges-bodyweight/'),L('Seated leg curl','3 x 8 to 10',SL+'seated-leg-curl/'),L('Standing calf raise','3 x 10 to 12',SL+'standing-calf-raise/'),L('Seated calf raise','2 x 12 to 15',SL+'seated-calf-raise/'),L('Copenhagen plank','2 x 20 to 30 s per side',SL+'copenhagen-plank/'),L('Side plank','2 x 30 s per side',SL+'side-plank/')]},
- 5:{name:'Full body',lifts:[L('Leg press','3 x 8 to 12',SL+'leg-press/'),L('Dumbbell chest press','3 x 8 to 12',SL+'dumbbell-chest-press/'),L('Dumbbell row','3 x 8 to 12',SL+'dumbbell-row/'),L('Hip thrust','3 x 10 to 12',SL+'hip-thrust/'),L('Neutral close-grip lat pulldown','3 x 8 to 12',SL+'neutral-close-grip-lat-pulldown/'),L('Low-to-high cable fly, one arm','3 x 12 to 15 per arm','https://www.muscleandstrength.com/exercises/cable-lower-chest-raise.html','For the forehand roll. Pulley at the bottom, palm forward. Sweep a nearly straight arm up and across to chin height, the same path as the roll.'),L('Dumbbell lateral raise','3 x 12 to 20',SL+'dumbbell-lateral-raise/'),L('Reverse dumbbell fly','3 x 12 to 15',SL+'reverse-dumbbell-flyes/'),L('Incline dumbbell curl','3 x 10 to 12',SL+'incline-dumbbell-curl/'),L('Overhead cable triceps extension','3 x 10 to 12',SL+'overhead-cable-triceps-extension/'),L('Cable external shoulder rotation, both arms','2 x 15',SL+'cable-external-shoulder-rotation/'),L('Dumbbell wrist curl, palm up','3 x 12 to 15 per arm',SL+'dumbbell-wrist-curl/','For the forehand flick: the short snap up through the ball. Forearm on your thigh or a bench, lower for 3 seconds. Start at 10 to 15 lb.')]}
+ 1:{name:'Upper body',mins:55,groups:[
+  G('Side area: rack and turf','Pair, 4 rounds',[
+   L('Medicine ball rotational throw into a wall','3 x 5 per side','https://itfcoachingreview.com/index.php/journal/article/view/484','Rounds 1 to 3 only. Throw first, as hard as you can: this is the hip and trunk turn behind every drive and roll.'),
+   L('Pull-up on the rack bar','4 x 6 to 10',SL+'pull-up/','Lat width. Under 6 clean reps: do lat pulldowns instead, first thing at the cables.')]),
+  G('Dumbbells: one flat bench','Pair, 4 rounds',[
+   L('Dumbbell chest press','4 x 6 to 10',SL+'dumbbell-chest-press/'),
+   L('Dumbbell row, hand on the bench','4 x 8 to 12 per arm',SL+'dumbbell-row/')]),
+  G('Dumbbells: same bench, back upright','Pair, 3 rounds',[
+   L('Dumbbell shoulder press','3 x 8 to 10',SL+'dumbbell-shoulder-press/','Overhead strength for put-aways.'),
+   L('Dumbbell curl','3 x 10 to 12',SL+'dumbbell-curl/')]),
+  G('Dumbbells: light pair','Pair, 2 rounds',[
+   L('Dumbbell wrist extension, palm down','2 x 12 to 15 per arm',SL+'dumbbell-wrist-extension/','For the backhand flick: this is the muscle that pops the wrist up. Lower for 3 seconds.'),
+   L('Dumbbell forearm rotation, palm up to palm down','2 x 10 to 12 per arm',MGH,'For flicks and rolls on both sides. Forearm on your thigh, elbow still, light dumbbell held by one end. Start at 5 to 8 lb.')]),
+  G('Cables: one stack, pulley low then high','Pair, 3 rounds',[
+   L('Cross-body cable raise, one arm','3 x 12 to 15 per arm',MS+'one-arm-cable-lateral-raise.html','Shoulder width, and the backhand roll path. Handle starts at your opposite hip; lift a nearly straight arm up and out to shoulder height.'),
+   L('Triceps pushdown with rope','3 x 10 to 12',SL+'tricep-pushdown-with-rope/')]),
+  G('Cables: same stack, pulley at elbow height','Alone',[
+   L('Cable external shoulder rotation','2 x 12 to 15 per arm',SL+'cable-external-shoulder-rotation/','Keeps the hitting shoulder healthy. Swap arms with no rest.')])
+ ]},
+ 3:{name:'Lower body and power',mins:45,groups:[
+  G('Squat rack','Pair, 3 rounds',[
+   L('Barbell squat','3 x 5 to 8',SL+'squat/','Leave 2 reps in the tank.'),
+   L('Lateral bound, stick each landing','3 x 4 per side',DK+'contrast-training-for-pickleball-building-strength-power-that-translates-to-the-court/','Rack the bar, wait 20 to 30 seconds, then bound. Heavy then fast is what builds court speed.')]),
+  G('Squat rack','Pair, 3 rounds',[
+   L('Barbell Romanian deadlift','3 x 6 to 10',SL+'romanian-deadlift/','Hamstrings and glutes: your brakes when you lunge for a ball.'),
+   L('Copenhagen plank, on a mat by the rack','3 x 20 to 30 s per side',SL+'copenhagen-plank/','Inner thigh and obliques, for the wide kitchen stance.')]),
+  G('Squat rack','Pair, 3 rounds',[
+   L('Side lunge, holding a goblet weight','3 x 8 per side',SL+'side-lunges-bodyweight/','The reach-and-recover move at the kitchen line.'),
+   L('Standing calf raise, bar on your back','3 x 10 to 15',SL+'barbell-standing-calf-raise/','Balls of the feet on a plate, 2 seconds up, 3 seconds down. The calf machine works too if the rack feels awkward.')]),
+  G('Cables: one stack','Pair, 3 rounds',[
+   L('Cable crunch','3 x 10 to 15',SL+'cable-crunch/','Pulley high. The one direct ab lift of the week, so make the last reps hard.'),
+   L('Low-to-high cable chop','3 x 10 per side',SL+'cable-machine-wood-chop-low-to-high/','Pulley low. Hips and trunk turn together, arms just hold on. Obliques, and the same turn as a roll.')])
+ ]},
+ 5:{name:'Full body',mins:55,groups:[
+  G('Machines','Pair, 3 rounds',[
+   L('Leg press','3 x 8 to 12',SL+'leg-press/'),
+   L('Seated leg curl','3 x 8 to 12',SL+'seated-leg-curl/')]),
+  G('Machines','Pair, 3 rounds',[
+   L('Neutral close-grip lat pulldown','3 x 8 to 12',SL+'neutral-close-grip-lat-pulldown/'),
+   L('Seated calf raise','3 x 12 to 15',SL+'seated-calf-raise/','The deep calf muscle that protects the Achilles.')]),
+  G('Dumbbells: one bench at 45 degrees','Pair, 3 rounds',[
+   L('Incline dumbbell press','3 x 8 to 12',SL+'dumbbell-incline-press/','Upper chest.'),
+   L('Incline dumbbell curl','3 x 10 to 12',SL+'incline-dumbbell-curl/','Same bench, no adjusting.')]),
+  G('Dumbbells: light pair','Pair, 3 rounds',[
+   L('Dumbbell lateral raise','3 x 12 to 20',SL+'dumbbell-lateral-raise/','Shoulder width.'),
+   L('Dumbbell wrist curl, palm up','2 x 12 to 15 per arm',SL+'dumbbell-wrist-curl/','Rounds 1 and 2 only. For the forehand flick: the short snap up through the ball. Start at 10 to 15 lb.')]),
+  G('Cables: one stack, pulley low then high','Pair, 3 rounds',[
+   L('Low-to-high cable fly, one arm','3 x 12 to 15 per arm',MS+'cable-lower-chest-raise.html','Upper chest, and the forehand roll path. Palm forward, sweep up and across to chin height.'),
+   L('Face pull with rope','3 x 12 to 15',SL+'face-pull/','Rear shoulders and the muscles that turn the arm out. Pull to your eyes, elbows high.')]),
+  G('Cables: same stack','Pair, 2 rounds',[
+   L('Overhead cable triceps extension','2 x 10 to 12',SL+'overhead-cable-triceps-extension/'),
+   L('Pallof press','2 x 10 per side',SL+'pallof-press/','Pulley at chest height. Press straight out and do not let the cable turn you.')])
+ ]}
 };
-var GYM_RULES=[L('Stop every set short of failure'),L('Rest 60 to 90 seconds between sets'),L('Add 2 to 10% load once you beat the rep target by 1 to 2 reps'),L('Short on time: do the first four or five lifts'),L('Tournament week: about half the sets at the same weights')];
+[1,3,5].forEach(function(k){var g=GYM[k];g.lifts=[];g.zones=[];g.groups.forEach(function(x){x.items.forEach(function(i){g.lifts.push(i)});var z=x.zone.split(':')[0];if(g.zones.indexOf(z)<0)g.zones.push(z)})});
+function gymSec(k){var n=0;return GYM[k].groups.map(function(x){var a=n+1;n+=x.items.length;return S((x.items.length>1?a+' and '+n:''+a)+' · '+x.zone+' · '+x.how,x.items)})}
+var GYM_RULES=[L('Pairs: do the first lift, go straight to the second, then rest 60 to 75 seconds'),L('Lifts done alone: rest 60 seconds'),L('Stop every set 1 to 2 reps short of failure'),L('Add 2 to 10% load once you beat the rep target by 1 to 2 reps'),L('First week on a new lift: start lighter than you think and find your weight'),L('Short on time: skip the last pair of the day'),L('Tournament week: about half the rounds at the same weights')];
+var GYM_WHY=[
+ S('How it saves time',[L('Every pair uses muscles that do not compete, so one rests while the other works'),L('Each area of the gym is visited once: you finish everything there, then move'),L('Benches and pulleys are set once per block wherever possible')]),
+ S('For the look',[L('Chest, back, shoulders, arms and legs each get trained twice a week'),L('About 10 hard sets a week for the big muscles'),L('Extra work where it shows: shoulder width, upper chest, lat width, abs')]),
+ S('For pickleball',[L('Power','medicine ball throws, squat then bounds'),L('Side-to-side strength','side lunge, Copenhagen plank'),L('Trunk turn and anti-turn','low-to-high chop, Pallof press'),L('Calves and Achilles','standing and seated calf raises'),L('Hitting arm','forearm work, external rotation, face pull, cross-body raise')]),
+ S('What came out, and why',[L('Seated cable row','replaced by the dumbbell row, same muscles, no extra station'),L('Hip thrust','squat, Romanian deadlift, lunge and leg press already cover glutes'),L('Reverse fly and Friday external rotation','the face pull does both'),L('Side plank','the Copenhagen plank is a harder side plank'),L('Single-leg goblet squat with jumps','now squat then lateral bounds, in the rack')]),
+ S('Sources',[L('Supersets: same gains, shorter sessions','Sports Medicine, 2025','https://eprints.leedsbeckett.ac.uk/id/eprint/11908'),L('Twice-weekly, multi-set training ranked best for size','British Journal of Sports Medicine, 2023','https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/'),L('Time-efficient strength programs','Sports Medicine, 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772'),L('What pickleball demands of the body','NASM','https://www.nasm.org/resource-center/blog/training/pickleball-fitness-training-the-worlds-fastest-growing-sport')])
+];
 
 /* Stretching */
 var HP=DK+'hayden-patriquins-10-minute-hi-routine/';
@@ -508,13 +569,14 @@ function refsFor(tab,d){
     card('Training days','Refuel, fluids and after play',[S('When two sessions are under 4 hours apart',[L('That is Monday, and any Wednesday or Friday you lift, train and play'),L('About 65 g of carbohydrate plus 16 to 33 g of protein per hour between them')]),S('Fluids',[L('Keep fluid loss under 2% of body weight'),L('Weigh before and after to find your sweat rate'),L('Sodium helps you hold fluid')]),S('After play',[L('Chocolate milk in the car'),L('Then a ready-made dinner at home')])],w===1);
   }
   if(tab==='fitness'){
-    [1,3,5].forEach(function(k){card(DOWL[k]+': '+GYM[k].name,'1:15 pm, about 50 minutes, '+GYM[k].lifts.length+' exercises',[S('Lifts, in order',GYM[k].lifts,true)],w===k)});
+    [1,3,5].forEach(function(k){card(DOWL[k]+': '+GYM[k].name,'1:15 pm, about '+GYM[k].mins+' minutes, '+GYM[k].lifts.length+' exercises, '+GYM[k].zones.length+' areas',gymSec(k),w===k)});
+    card('Why the gym plan is built this way','Efficiency, looks and pickleball',GYM_WHY);
     card('Flick and roll strength','What each kitchen shot uses, and the lifts that train it',[
       S('Backhand flick',[L('Wrist starts bent down, then pops up and out, like throwing a frisbee'),L('Trained by','wrist extension and forearm rotation, Monday')]),
-      S('Backhand roll',[L('The shoulder lifts a straight arm low to high, the forearm turns at the elbow, the wrist stays in line'),L('Trained by','cross-body cable raise and forearm rotation Monday, cable external rotation Monday and Friday, reverse fly Friday')]),
-      S('Forehand roll',[L('Paddle tip drops, wrist stays locked, the forearm turns over like a windshield wiper'),L('Trained by','low-to-high cable fly Friday, forearm rotation and medicine ball throw Monday, plus your presses')]),
+      S('Backhand roll',[L('The shoulder lifts a straight arm low to high, the forearm turns at the elbow, the wrist stays in line'),L('Trained by','cross-body cable raise, forearm rotation and external rotation Monday, face pull Friday')]),
+      S('Forehand roll',[L('Paddle tip drops, wrist stays locked, the forearm turns over like a windshield wiper'),L('Trained by','low-to-high cable fly Friday, low-to-high chop Wednesday, forearm rotation and medicine ball throw Monday')]),
       S('Forehand flick',[L('Wrist laid back, then a short snap up through the top of the ball'),L('Trained by','wrist curl Friday, forearm rotation Monday')]),
-      S('How to load them',[L('Light and slow: 3 seconds down on every rep'),L('Both arms, same weight, so the paddle arm does not get lopsided'),L('They go last so a tired grip does not hurt the big lifts'),L('Short on time: keep these and drop a middle lift'),L('Sharp pain at the elbow or wrist is a stop sign; a forearm burn is fine')]),
+      S('How to load them',[L('Light and slow: 3 seconds down on every rep'),L('Both arms, same weight, so the paddle arm does not get lopsided'),L('They close the dumbbell block, after the heavy lifts'),L('Short on time: keep these and skip the last cable pair'),L('Sharp pain at the elbow or wrist is a stop sign; a forearm burn is fine')]),
       S('Sources',[L('Flick technique guide','The Dink',DK+'master-the-pickleball-flick-complete-technique-guide/'),L('Building a backhand flick','The Dink',DK+'how-to-develop-a-backhand-flick-in-pickleball/'),L('Backhand roll mechanics','Paddletek','https://www.paddletek.com/blogs/news/backhand-roll-pickleball'),L('Forehand roll guide','Pickleball Union','https://pickleballunion.com/forehand-roll-pickleball-guide/')])
     ]);
     card('Gym rules','Effort, rest, progression',[S('Rules',GYM_RULES),P('Why three days','Each muscle gets two sessions a week: upper body on Monday and Friday, legs on Wednesday and Friday. Monday is upper body to keep leg work away from 5:00 pm play.')]);
@@ -623,9 +685,9 @@ function buildDay(d){
   }
 
   if(GYM[w]){
-    var gsec=[S('Lifts, in order',GYM[w].lifts,true),S('Rules',GYM_RULES)];
+    var gsec=gymSec(w).concat([S('Rules',GYM_RULES)]);
     if(w===1)gsec.push(P('After','You play at 5:00, under 4 hours away. Refuel with carbs and protein: about 65 g of carbohydrate plus 16 to 33 g of protein per hour.'));
-    add({id:'gym',s:T(13,15),e:T(14,5),title:'Gym: '+GYM[w].name,cat:'body',note:'About 50 minutes. Stop every set short of failure.',dl:GYM[w].lifts.length+' exercises',sec:gsec});
+    add({id:'gym',s:T(13,15),e:T(13,15)+GYM[w].mins,title:'Gym: '+GYM[w].name,cat:'body',note:'About '+GYM[w].mins+' minutes. '+GYM[w].zones.join(', then ').toLowerCase().replace(/^./,function(c){return c.toUpperCase()})+'.',tags:['paired lifts'],dl:GYM[w].lifts.length+' exercises, by area',sec:gsec});
     glance.push(['body','Gym: '+GYM[w].name]);
   }
 
