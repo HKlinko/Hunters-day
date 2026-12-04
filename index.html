@@ -229,57 +229,62 @@ var DINNER_SEC=[S('Factor meals, no chicken',FACTOR),S('Frozen aisle',FROZEN),S(
 var MS='https://www.muscleandstrength.com/exercises/', MGH='https://www.massgeneral.org/assets/MGH/pdf/orthopaedics/sports-medicine/physical-therapy/mass-general-wrist-and-elbow-strengthening-exercises.pdf';
 function G(zone,items){return {zone:zone,items:items}}
 var GYM={
- 1:{name:'Upper body',mins:45,groups:[
+ 1:{name:'Upper body',mins:60,groups:[
   G('Side area: turf and rack',[
    L('Medicine ball rotational throw into a wall','2 x 5 per side','https://itfcoachingreview.com/index.php/journal/article/view/484','As hard as you can. The hip and trunk turn behind every drive, roll and counter. Rest 45 seconds.'),
    L('Medicine ball overhead slam','2 x 6','https://barbend.com/medicine-ball-slams','Soft slam ball. Reach tall, then drive it down with your lats and abs: the overhead smash motion. Rest 45 seconds.'),
-   L('Pull-up on the rack bar','3 x 6 to 10',SL+'pull-up/','Lat width, grip, and the pull-through on overheads. Under 6 clean reps: do lat pulldowns instead, first thing at the cables.')]),
+   L('Pull-up on the rack bar','4 x 6 to 10',SL+'pull-up/','Lat width, grip, and the pull-through on overheads. Under 6 clean reps: do lat pulldowns instead, first thing at the cables.')]),
   G('Dumbbells',[
-   L('Incline dumbbell press','3 x 6 to 10',SL+'dumbbell-incline-press/','Upper chest and front shoulders.'),
-   L('Dumbbell curl','2 x 10 to 12',SL+'dumbbell-curl/'),
+   L('Incline dumbbell press','4 x 6 to 10',SL+'dumbbell-incline-press/','Upper chest and front shoulders.'),
+   L('Dumbbell shoulder press','3 x 8 to 10',SL+'dumbbell-shoulder-press/','Shoulder size, and overhead strength for put-aways.'),
+   L('Dumbbell curl','3 x 10 to 12',SL+'dumbbell-curl/'),
    L('Dumbbell wrist extension, palm down','2 x 12 to 15 per arm',SL+'dumbbell-wrist-extension/','For the backhand flick: this is the muscle that pops the wrist up. Lower for 3 seconds.'),
    L('Dumbbell forearm rotation, palm up to palm down','2 x 10 to 12 per arm',MGH,'For flicks and rolls on both sides. Forearm on your thigh, elbow still, light dumbbell held by one end. Start at 5 to 8 lb.')]),
   G('Cables: one stack',[
    L('Cross-body cable raise, one arm','3 x 12 to 15 per arm',MS+'one-arm-cable-lateral-raise.html','Shoulder width, and the backhand roll path. Pulley low, handle starts at your opposite hip; lift a nearly straight arm up and out to shoulder height.'),
    L('Cable external shoulder rotation','2 x 12 to 15 per arm',SL+'cable-external-shoulder-rotation/','Pulley at elbow height. The brakes for your hitting shoulder. Swap arms with no rest.'),
-   L('Triceps pushdown with rope','2 x 10 to 12',SL+'tricep-pushdown-with-rope/','Pulley high. Arm extension for punch volleys and overheads.')])
+   L('Triceps pushdown with rope','3 x 10 to 12',SL+'tricep-pushdown-with-rope/','Pulley high. Arm extension for punch volleys and overheads.')])
  ]},
- 3:{name:'Lower body and power',mins:45,groups:[
+ 3:{name:'Lower body and power',mins:50,groups:[
   G('Squat rack',[
    L('Lateral bound, stick each landing','3 x 4 per side',SL+'lateral-bound/','First, while you are fresh. Rest 45 seconds.'),
-   L('Barbell squat','3 x 5 to 8',SL+'squat/','Leave 2 reps in the tank.'),
+   L('Barbell squat','4 x 5 to 8',SL+'squat/','Leave 2 reps in the tank.'),
    L('Barbell Romanian deadlift','3 x 6 to 10',SL+'romanian-deadlift/','Hamstrings and glutes: your brakes when you lunge for a ball.'),
-   L('Side lunge, holding a goblet weight','2 x 8 per side',SL+'side-lunges-bodyweight/','The reach-and-recover move at the kitchen line.'),
+   L('Side lunge, holding a goblet weight','3 x 8 per side',SL+'side-lunges-bodyweight/','The reach-and-recover move at the kitchen line.'),
    L('Standing calf raise, bar on your back','3 x 10 to 15',SL+'barbell-standing-calf-raise/','Balls of the feet on a plate, 2 seconds up, 3 seconds down. The calf machine works too if the rack feels awkward.'),
    L('Copenhagen plank, on a mat by the rack','2 x 20 to 30 s per side',SL+'copenhagen-plank/','Inner thigh and obliques, for the wide kitchen stance.')]),
   G('Cables: one stack',[
    L('Low-to-high cable chop','3 x 10 per side',SL+'cable-machine-wood-chop-low-to-high/','Pulley low. Hips and trunk turn together, arms just hold on. This is the turn that powers your rolls and drives, and it builds the obliques.'),
-   L('Cable crunch','2 x 10 to 15',SL+'cable-crunch/','Pulley high. The direct ab lift of the week, so make the last reps hard.')])
+   L('Cable crunch','3 x 10 to 15',SL+'cable-crunch/','Pulley high. The direct ab lift of the week, so make the last reps hard.'),
+   L('Pallof press','2 x 10 per side',SL+'pallof-press/','Pulley at chest height. Press straight out and do not let the cable turn you: the stillness you need at the kitchen line.')])
  ]},
- 5:{name:'Full body',mins:45,groups:[
+ 5:{name:'Full body',mins:60,groups:[
   G('Machines',[
    L('Leg press','3 x 8 to 12',SL+'leg-press/'),
-   L('Seated calf raise','2 x 12 to 15',SL+'seated-calf-raise/','The deep calf muscle that protects the Achilles.')]),
+   L('Seated leg curl','2 x 8 to 12',SL+'seated-leg-curl/'),
+   L('Seated calf raise','3 x 12 to 15',SL+'seated-calf-raise/','The deep calf muscle that protects the Achilles.')]),
   G('Dumbbells',[
-   L('Dumbbell chest press','3 x 8 to 12',SL+'dumbbell-chest-press/'),
-   L('Dumbbell row, hand on the bench','3 x 8 to 12 per arm',SL+'dumbbell-row/','Back thickness, and the muscles that pull the paddle arm back and slow it down.'),
-   L('Dumbbell lateral raise','2 x 12 to 20',SL+'dumbbell-lateral-raise/','Shoulder width.'),
+   L('Dumbbell chest press','4 x 8 to 12',SL+'dumbbell-chest-press/'),
+   L('Dumbbell row, hand on the bench','4 x 8 to 12 per arm',SL+'dumbbell-row/','Back thickness, and the muscles that pull the paddle arm back and slow it down.'),
+   L('Dumbbell lateral raise','3 x 12 to 20',SL+'dumbbell-lateral-raise/','Shoulder width.'),
+   L('Incline dumbbell curl','2 x 10 to 12',SL+'incline-dumbbell-curl/'),
    L('Dumbbell wrist curl, palm up','2 x 12 to 15 per arm',SL+'dumbbell-wrist-curl/','For the forehand flick: the short snap up through the ball. Start at 10 to 15 lb.')]),
   G('Cables: one stack',[
    L('Low-to-high cable fly, one arm','2 x 12 to 15 per arm',MS+'cable-lower-chest-raise.html','Upper chest, and the forehand roll path. Pulley low, palm forward, sweep up and across to chin height.'),
    L('Face pull with rope','3 x 12 to 15',SL+'face-pull/','Pulley high. Rear shoulders and the muscles that turn the arm out. Pull to your eyes, elbows high.'),
-   L('Overhead cable triceps extension','2 x 10 to 12',SL+'overhead-cable-triceps-extension/','Arm size, and the overhead reach-and-snap position.')])
+   L('Overhead cable triceps extension','3 x 10 to 12',SL+'overhead-cable-triceps-extension/','Arm size, and the overhead reach-and-snap position.')])
  ]}
 };
 [1,3,5].forEach(function(k){var g=GYM[k];g.lifts=[];g.zones=[];g.groups.forEach(function(x){x.items.forEach(function(i){g.lifts.push(i)});g.zones.push(x.zone.split(':')[0])})});
 function gymSec(k){var n=0;return GYM[k].groups.map(function(x){var a=n+1;n+=x.items.length;return S(a+' to '+n+' · '+x.zone,x.items)})}
-var GYM_RULES=[L('Straight sets: finish every set of a lift before the next one'),L('Finish everything in one area before you walk to the next'),L('Rest 90 seconds on the big lifts, 60 on the small ones','that is what keeps it at 45 minutes'),L('Stop every set 1 to 2 reps short of failure'),L('Add 2 to 10% load once you beat the rep target by 1 to 2 reps'),L('First week on a new lift: start lighter than you think and find your weight'),L('Short on time: skip the last lift in each area'),L('Tournament week: about half the sets at the same weights')];
+var GYM_RULES=[L('Straight sets: finish every set of a lift before the next one'),L('Finish everything in one area before you walk to the next'),L('Rest 90 seconds on the big lifts, 60 on the small ones'),L('Big lifts: stop 1 to 2 reps short of failure'),L('Raises, curls, triceps and forearm lifts: the last set can go to 1 rep short'),L('Add 2 to 10% load once you beat the rep target by 1 to 2 reps'),L('First week on a new lift: start lighter than you think and find your weight'),L('After 4 weeks of recovering well: add one set to chest press, row and lateral raise'),L('Legs heavy on court: drop one set of squats that week'),L('Short on time: skip the last lift in each area'),L('Tournament week: about half the sets at the same weights')];
 var GYM_WHY=[
- S('How it fits in 45 minutes',[L('About 21 sets a day, no supersets'),L('Every lift has to do two jobs: build the look and help a shot or a movement'),L('Each area of the gym is visited once')]),
- S('Pickleball, upper body',[L('Rotation and overhead power','medicine ball throw and slam Monday, low-to-high chop Wednesday'),L('The roll path from the shoulder','cross-body raise Monday, low-to-high fly Friday'),L('Wrist and forearm for flicks','extension and rotation Monday, wrist curl Friday'),L('Brakes for the hitting shoulder','external rotation Monday, face pull and row Friday'),L('Overheads and punch volleys','pull-up, triceps pushdown, overhead triceps extension'),L('Trunk that holds a wide stance','Copenhagen plank, cable crunch')]),
+ S('How it is sized',[L('About 30 sets on the two upper days, 26 on leg day, no supersets'),L('Roughly 60, 50 and 60 minutes'),L('Every lift has to do two jobs: build the look and help a shot or a movement'),L('Each area of the gym is visited once')]),
+ S('Growth without wrecking your legs',[L('About 10 hard sets a week for each big muscle, split over two days'),L('Research finds growth per session levels off around 11 sets for a muscle, so nothing here goes past that'),L('Stopping 1 to 2 reps short keeps almost all the growth for much less fatigue'),L('Leg day is the shortest on purpose: you are on a court six days a week'),L('No leg lifting on Monday, when you play at 5:00')]),
+ S('Pickleball, upper body',[L('Rotation and overhead power','medicine ball throw and slam Monday, low-to-high chop Wednesday'),L('The roll path from the shoulder','cross-body raise Monday, low-to-high fly Friday'),L('Wrist and forearm for flicks','extension and rotation Monday, wrist curl Friday'),L('Brakes for the hitting shoulder','external rotation Monday, face pull and row Friday'),L('Overheads and punch volleys','pull-up, shoulder press, triceps pushdown, overhead triceps extension'),L('Trunk that holds a wide stance','Pallof press, Copenhagen plank, cable crunch')]),
  S('Pickleball, lower body',[L('First-step power','lateral bounds, squat'),L('Side-to-side strength','side lunge, Copenhagen plank'),L('Stopping and lunging','Romanian deadlift, leg press'),L('Calves and Achilles','standing and seated calf raises')]),
- S('For the look',[L('Chest, back, shoulders and legs each get trained twice a week'),L('About 8 hard sets a week for the big muscles'),L('Extra work where it shows: shoulder width, upper chest, lat width, abs'),L('The trade-off','straight sets in 45 minutes means fewer sets than a longer or paired session; arms get the least direct work')]),
- S('Sources',[L('Twice-weekly, multi-set training ranked best for size','British Journal of Sports Medicine, 2023','https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/'),L('Time-efficient strength programs','Sports Medicine, 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772'),L('What pickleball demands of the body','NASM','https://www.nasm.org/resource-center/blog/training/pickleball-fitness-training-the-worlds-fastest-growing-sport'),L('Overhead medicine ball slam for racquet players','Tennis Anatomy excerpt','https://us.humankinetics.com/blogs/excerpt/overhead-rotational-medicine-ball-slam')])
+ S('For the look',[L('Chest, back, shoulders and legs each get trained twice a week'),L('About 10 hard sets a week for chest, back and quads; 9 for shoulders'),L('Extra work where it shows: shoulder width, upper chest, lat width, abs'),L('Arms','5 to 6 direct sets each, on top of 8 pulling and 11 pressing sets')]),
+ S('Sources',[L('Growth levels off around 11 sets per muscle per session','Florida Atlantic University, 2025','https://fau.edu/newsdesk/articles/build-muscle-gain-strength-study.php'),L('12 to 20 weekly sets: more than that added nothing','Journal of Human Kinetics, 2022','https://pubmed.ncbi.nlm.nih.gov/35291645/'),L('Twice-weekly, multi-set training ranked best for size','British Journal of Sports Medicine, 2023','https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/'),L('Time-efficient strength programs','Sports Medicine, 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772'),L('What pickleball demands of the body','NASM','https://www.nasm.org/resource-center/blog/training/pickleball-fitness-training-the-worlds-fastest-growing-sport'),L('Overhead medicine ball slam for racquet players','Tennis Anatomy excerpt','https://us.humankinetics.com/blogs/excerpt/overhead-rotational-medicine-ball-slam')])
 ];
 
 /* Stretching */
